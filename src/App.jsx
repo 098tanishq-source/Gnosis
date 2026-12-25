@@ -1,3 +1,4 @@
+import { trackOpenTime } from './features/dashboard/openTime';
 import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import AboutSection from './Aboutsection';
 import MissionSection from './MissionSection';
@@ -15,7 +16,6 @@ import './home.css';
 
 const MockTest = lazy(() => import('./features/mock-test/MockTest'));
 const SocraticAI = lazy(() => import('./features/socratic/SocraticAI'));
-const NcertHub = lazy(() => import('./features/ncert/NcertHub'));
 const TunnelPlayer = lazy(() => import('./features/player/VideoTunnel'));
 
 // --- AUTH MODAL COMPONENT ---
@@ -142,7 +142,7 @@ function AuthModal({ isOpen, onClose, onGoogleSuccess, defaultMode = 'login' }) 
           Sync your test pacing telemetry, error vaults, and Socratic hints.
         </p>
 
-        {errorMsg && (
+        {(!auth || errorMsg) && (
           <div style={{
             background: 'rgba(190, 28, 53, 0.12)',
             border: '1px solid #be1c35',
@@ -152,14 +152,14 @@ function AuthModal({ isOpen, onClose, onGoogleSuccess, defaultMode = 'login' }) 
             fontSize: '12px',
             marginBottom: '16px'
           }}>
-            {errorMsg}
+            {auth ? errorMsg : 'Sign-in requires Firebase configuration. You can use the guest dashboard in the meantime.'}
           </div>
         )}
 
         <button
           type="button"
           onClick={handleGoogleAuth}
-          disabled={loading}
+          disabled={loading || !auth}
           style={{
             width: '100%',
             display: 'flex',
@@ -246,7 +246,7 @@ function AuthModal({ isOpen, onClose, onGoogleSuccess, defaultMode = 'login' }) 
 
           <button
             type="submit"
-            disabled={loading}
+            disabled={loading || !auth}
             style={{
               padding: '12px',
               borderRadius: '12px',
@@ -324,7 +324,7 @@ const pages = {
   player: ['One lesson. Full attention.', 'A quiet space to watch, pause and reflect.'],
 };
 
-function StudyApp({ onHome, initialTab = 'test' }) {
+function StudyApp({ onHome, onLibrary, initialTab = 'test' }) {
   const [tab, setTab] = useState(initialTab);
   const [hint, setHint] = useState('idle');
   const [lowPower, setLowPower] = useState(true);
@@ -356,12 +356,11 @@ function StudyApp({ onHome, initialTab = 'test' }) {
           </Suspense>
           <Suspense fallback={<div className="card" role="status">Opening your learning space...</div>}>
             {tab === 'ai' && <SocraticAI hint={hint} setHint={setHint} />}
-            {tab === 'ncert' && <NcertHub />}
             {tab === 'player' && <TunnelPlayer />}
           </Suspense>
         </ErrorBoundary>
       </main>
-      <BottomNav active={tab} onChange={setTab} />
+      <BottomNav active={tab} onChange={next => next === 'ncert' ? onLibrary() : setTab(next)} />
     </div>
   );
 }
@@ -446,7 +445,7 @@ function Home({ onOpenDashboard, onOpenStudio, user, onOpenAuth, onLogout }) {
               </button>
               <button 
                 type="button" 
-                onClick={user ? onOpenDashboard : () => onOpenAuth('login')} 
+                onClick={user || !auth ? onOpenDashboard : () => onOpenAuth('login')} 
                 className="hero-cta" 
                 style={{ 
                   background: '#fff', 
@@ -457,7 +456,7 @@ function Home({ onOpenDashboard, onOpenStudio, user, onOpenAuth, onLogout }) {
                   gap: '10px' 
                 }}
               >
-                {!user && (
+                {!user && auth && (
                   <svg width="18" height="18" viewBox="0 0 24 24">
                     <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.5 1 3.7 3.6 1.9 7.3l3.7 2.9C6.5 7.4 9 5 12 5z"/>
                     <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.6h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.9z"/>
@@ -465,7 +464,7 @@ function Home({ onOpenDashboard, onOpenStudio, user, onOpenAuth, onLogout }) {
                     <path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3 0-5.5-2.4-6.4-5.2L1.9 16c1.8 3.7 5.6 7 10.1 7z"/>
                   </svg>
                 )}
-                {user ? 'Go to Dashboard' : 'Continue with Google'} <ArrowUpRight size={18} aria-hidden="true" />
+                {user ? 'Go to Dashboard' : auth ? 'Continue with Google' : 'Open Guest Dashboard'} <ArrowUpRight size={18} aria-hidden="true" />
               </button>
             </div>
             <p className="hero-note">Official Google Auth Enabled &bull; Progress Synced</p>
@@ -517,7 +516,7 @@ export default function App() {
     const search = window.location.search;
     const hash = window.location.hash;
 
-    if (search.includes('page=ncert') || hash === '#ncert') return 'standalone-ncert';
+    if (hash === '#ncert' || hash === '#studio?tab=ncert' || (!hash && search.includes('page=ncert'))) return 'ncert';
     if (search.includes('page=socratic') || hash === '#socratic') return 'standalone-socratic';
     if (search.includes('page=player') || hash === '#player') return 'standalone-player';
     if (search.includes('page=mock-test') || hash === '#mock-test') return 'standalone-mocktest';
@@ -530,6 +529,7 @@ export default function App() {
   const [view, setView] = useState(getRequestedRoute);
   const [studioTab, setStudioTab] = useState('test');
   const [currentUser, setCurrentUser] = useState(null);
+  useEffect(() => trackOpenTime(currentUser?.uid), [currentUser?.uid]);
   const [authModalState, setAuthModalState] = useState({ open: false, mode: 'login' });
 
   useEffect(() => {
@@ -609,12 +609,6 @@ export default function App() {
         }}
       />
 
-      {view === 'standalone-ncert' && (
-        <Suspense fallback={<StandaloneLoader label="NCERT Digital Hub" />}>
-          <NcertHub />
-        </Suspense>
-      )}
-
       {view === 'standalone-socratic' && (
         <Suspense fallback={<StandaloneLoader label="Socratic AI Stepping Engine" />}>
           <div style={{ minHeight: '100vh', background: '#0F172A', padding: '30px' }}>
@@ -639,8 +633,8 @@ export default function App() {
         </Suspense>
       )}
 
-      {view === 'dashboard' && (
-        <Dashboard 
+      {(view === 'dashboard' || view === 'ncert') && (
+        <Dashboard key={view} initialView={view}
           user={currentUser}
           onLogout={handleLogout}
           onNavigate={(target) => {
@@ -654,6 +648,7 @@ export default function App() {
 
       {view === 'studio' && (
         <StudyApp 
+          onLibrary={() => navigateTo('ncert')}
           initialTab={studioTab} 
           onHome={() => navigateTo('home')} 
         />
@@ -665,7 +660,7 @@ export default function App() {
           onOpenAuth={(mode) => setAuthModalState({ open: true, mode })}
           onLogout={handleLogout}
           onOpenDashboard={() => navigateTo('dashboard')} 
-          onOpenStudio={(tab) => navigateTo('studio', tab)} 
+          onOpenStudio={(tab) => tab === 'ncert' ? navigateTo('ncert') : navigateTo('studio', tab)} 
         />
       )}
     </ErrorBoundary>

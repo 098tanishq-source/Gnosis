@@ -1,0 +1,85 @@
+.study-theme-switch {display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:50%;border:1px solid #d9e5db;background:#f3f7f3;color:#24593c;cursor:pointer}
+[data-study-theme=dark] {
+  color-scheme:dark; --bg-outer:#101913; --bg-surface:#19251e; --bg-card:#202d25;
+  --slate-900:#f0f7f1; --slate-800:#dae8de; --slate-600:#b3c6b9; --paper:#142018;
+  --night-panel:#202d25; --night-raised:#2a3b30; --night-edge:#405448; --night-text:#edf5ef; --night-muted:#bed0c3;
+  background:#101913!important;color:var(--night-text);
+}
+[data-study-theme=dark] :is(header,aside,[style*="background-color: rgb(255, 255, 255)"],[style*="background: white"],[style*="background: rgb(255, 255, 255)"]) {background:var(--night-panel)!important;color:var(--night-text)!important;border-color:var(--night-edge)!important}
+[data-study-theme=dark] :is([style*="color: rgb(24, 24, 27)"],[style*="color: rgb(82, 82, 91)"],[style*="color: rgb(20, 83, 45)"]) {color:var(--night-text)!important}
+[data-study-theme=dark] :is([style*="background-color: rgb(245, 245, 241)"],[style*="background-color: rgb(233, 237, 233)"]) {background:var(--night-raised)!important;color:var(--night-text)!important}
+[data-study-theme=dark] .study-overview {background:#152119;color:var(--night-text);--muted:var(--night-muted);--pine:#87db9e}
+[data-study-theme=dark] :is(.study-overview section,.study-overview select,.q-card,.quiz-module .q-links button,.nc-book,.nc-search,.nc-readerbar,.nc-chapters,.nc-paper,.video-library-controls,.video-library-empty) {background:var(--night-panel);color:var(--night-text);border-color:var(--night-edge)}
+[data-study-theme=dark] :is(.study-overview button,.study-theme-switch,.sc-agenda,.so-plot span,.q-stats>div,.quiz-module select,.quiz-module button,.nc-library button,.nc-grades,.video-library select,.video-library-grades) {background:var(--night-raised);color:var(--night-text);border-color:var(--night-edge)}
+[data-study-theme=dark] :is(.study-overview .so-welcome,.so-metrics section:first-child,.study-overview .so-focus) {background:linear-gradient(120deg,#183d2a,#205138);border-color:#38674b;color:#f3fff5}
+[data-study-theme=dark] :is(.study-overview .so-welcome h2,.so-metrics b,.nc-book strong,.nc-chapter-title,.sc-days small) {color:var(--night-text)}
+[data-study-theme=dark] :is(.study-overview .so-welcome p,.study-date,.so-metrics section,.nc-library small,.nc-count) {color:var(--night-muted)}
+[data-study-theme=dark] :is(.so-focus input,.sc-agenda input,.nc-search input,.video-library select) {color:var(--night-text);border-color:var(--night-edge)}
+[data-study-theme=dark] .so-focus button:first-child {background:#dcf7e3;color:#123d24}
+[data-study-theme=dark] :is(.study-calendar .sc-days button[aria-pressed=true],.quiz-module button.primary,.quiz-module button[aria-pressed=true],.q-palette button[data-answered=true],.nc-library button[aria-pressed=true],.nc-library .nc-chapter-list button[aria-current=page]) {background:#216941;color:white}
+[data-study-theme=dark] .sc-task .sc-delete {background:#492d2c;color:#ffcbc3}
+[data-study-theme=dark] .study-overview button:hover:enabled {background:#375a42;color:white}
+[data-study-theme=dark] .so-plot i {background:#65be81}
+[data-study-theme=dark] .sc-agenda input[type=checkbox] {accent-color:#78c994}
+
+[data-study-theme=dark] .nc-search input {background:transparent;color:var(--night-text);caret-color:#9be4af}
+[data-study-theme=dark] .nc-search input::placeholder {color:var(--night-muted);opacity:1}
+[data-study-theme=dark] .nc-search:focus-within {outline:2px solid #92dca7;outline-offset:2px}
+[data-study-theme=dark] .nc-library :is(.nc-chapters-heading,.nc-pdf-status,.nc-cover,.nc-chapter-number) {background:var(--night-raised);color:var(--night-text);border-color:var(--night-edge)}
+[data-study-theme=dark] .nc-chapters-heading :is(h3,p),[data-study-theme=dark] .nc-credit a {color:var(--night-muted)}
+[data-study-theme=dark] .nc-library .nc-chapter-list button:is(:hover,:focus-visible),
+[data-study-theme=dark] .nc-library .nc-hit:hover,
+[data-study-theme=dark] .video-library-grades button:hover {background:#375844;color:#fff;border-color:#82b798}
+[data-study-theme=dark] .nc-library .nc-chapter-title {color:inherit}
+[data-study-theme=dark] .video-library-grades button {color:var(--night-text)}
+[data-study-theme=dark] .video-library-grades button[aria-pressed=true] {background:#216941;color:white}
+[data-study-theme=dark] .video-library .video-library-fields select:disabled {background:#26312a;color:#b8c6bc;opacity:1;border-color:#435448}
+[data-study-theme=dark] :is(.video-library,.nc-library,.quiz-module) :is(button,select,a):focus-visible {outline:2px solid #a1e9b5;outline-offset:2px}
+[data-study-theme=dark] {--night-link:#a4e9ba;--night-error:#ffb8ad}
+[data-study-theme=dark] .q-palette sup {color:#ffe09c}
+[data-study-theme=dark] .sc-agenda :is(input,textarea,select):not([type=checkbox]) {background:var(--night-panel);color:var(--night-text)}
+[data-study-theme=dark] .gnosis-candidate-passport-page {background:#101913;color:var(--night-text)}
+[data-study-theme=dark] :is(.cp-white-card,.cp-sidebar-card,.cp-tab-group,.cp-tab-content-card,.cp-target-box,.cp-hero-bottom-bar,.cp-form-group input,.cp-form-group textarea) {background:var(--night-panel);border-color:var(--night-edge);color:var(--night-text)}
+[data-study-theme=dark] :is(.cp-candidate-title,.cp-sidebar-title,.cp-num-stat-val,.cp-focus-val,.cp-tab-btn,.cp-form-group label) {color:var(--night-text)}
+[data-study-theme=dark] :is(.cp-sidebar-subtag,.cp-sidebar-subcaption,.cp-num-stat-label,.cp-candidate-meta,.cp-target-label) {color:var(--night-muted)}
+[data-study-theme=dark] .cp-tab-btn.active {background:#216941;color:white}
+.study-sidebar-badge {background:#eef9f2;color:#14532d}
+[data-study-theme=dark] .study-sidebar-badge {background:#305641;color:#e3ffeb}
+[data-study-theme=dark] .study-editor {--editor-selected:#23613e}
+[data-study-theme=dark] .study-editor label {color:var(--night-muted)!important}
+[data-study-theme=dark] .study-editor :is(input,textarea,select) {background:var(--night-raised)!important;color:var(--night-text)!important;border-color:#67816e!important}
+[data-study-theme=dark] .study-editor ::placeholder {color:#bdcec2;opacity:1}
+[data-study-theme=dark] .study-editor button[title] {color:#effff2;border-color:#698373!important}
+[data-study-theme=dark] .study-editor button[aria-pressed=true] {border-color:#8dd8a3!important}
+[data-study-theme=dark] .study-editor :is(input,textarea,select,button):focus-visible {outline:2px solid #a1e9b5!important;outline-offset:2px}
+/* Customizable native selects keep form validation, keyboard navigation and labels. */
+[data-study-theme] {
+  --menu-bg:#fff; --menu-ink:#172c20; --menu-edge:#c7d8cc;
+  --menu-hover:#eaf4ed; --menu-active:#d5ecdc; --menu-ring:#26814b;
+}
+[data-study-theme=dark] {
+  --menu-bg:#202f26; --menu-ink:#edf6ef; --menu-edge:#536f5c;
+  --menu-hover:#314d3b; --menu-active:#28573b; --menu-ring:#90dca6;
+}
+[data-study-theme] select {font-family:inherit;accent-color:var(--menu-ring)}
+[data-study-theme] select option {background:var(--menu-bg);color:var(--menu-ink)}
+@supports (appearance:base-select) {
+  [data-study-theme] select, [data-study-theme] select::picker(select) {appearance:base-select}
+  [data-study-theme] select {
+    align-items:center;justify-content:space-between;gap:.65rem;min-width:0;max-width:100%;
+    border:1px solid var(--menu-edge);border-radius:12px;padding:9px 13px;
+    color:var(--menu-ink);background:var(--menu-bg);cursor:pointer;
+  }
+  [data-study-theme] select::picker(select) {
+    background:var(--menu-bg);color:var(--menu-ink);border:1px solid var(--menu-edge);
+    border-radius:14px;padding:5px;margin-block:4px;box-shadow:0 8px 24px #07170c30;
+    max-height:min(320px,50vh);overflow-y:auto;font:inherit;
+  }
+  [data-study-theme] select option {
+    padding:8px 11px;border-radius:8px;min-height:35px;white-space:normal;overflow-wrap:anywhere;
+  }
+  [data-study-theme] select option:checked {background:var(--menu-active);font-weight:700}
+  [data-study-theme] select option:is(:hover,:focus-visible) {background:var(--menu-hover);outline:1px solid var(--menu-ring);outline-offset:-1px}
+  [data-study-theme] select:focus-visible {outline:2px solid var(--menu-ring)!important;outline-offset:2px}
+  [data-study-theme] select:disabled {cursor:default}
+}

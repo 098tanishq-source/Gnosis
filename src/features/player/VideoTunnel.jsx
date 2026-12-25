@@ -49,11 +49,30 @@ const LECTURE_SERIES = [
   }
 ];
 
-export default function VideoTunnel({ isFullScreen, onToggleFullScreen }) {
-  const [selectedLecture, setSelectedLecture] = useState(LECTURE_SERIES[0]);
+const DARK_COLORS = {
+  surface: '#0f0f0f', panel: '#1f1f1f', field: '#121212', control: '#272727',
+  border: '#3f3f3f', text: '#f1f1f1', muted: '#aaaaaa', accent: '#3ea6ff',
+  accentText: '#0f0f0f', link: '#a5f3bd', error: '#fca5a5',
+  pin: '#2b2313', pinBorder: '#5a431c', pinText: '#fef08a',
+};
+
+const DASHBOARD_COLORS = {
+  surface: 'var(--bg-card)', panel: 'var(--night-panel,#f5f5f1)', field: 'var(--bg-card)', control: 'var(--bg-card)',
+  border: '#d9e1d8', text: 'var(--slate-900)', muted: 'var(--slate-600)', accent: 'var(--emerald-800)',
+  accentText: '#fff', link: 'var(--night-link,var(--emerald-800))', error: 'var(--night-error,#991b1b)',
+  pin: '#edf5ee', pinBorder: '#c9decc', pinText: 'var(--emerald-900)',
+};
+
+export default function VideoTunnel({ isFullScreen: fullscreenProp, onToggleFullScreen, lectures = LECTURE_SERIES, onSaveNote, dashboardTheme = false }) {
+  const colors = dashboardTheme ? DASHBOARD_COLORS : DARK_COLORS;
+  const [selectedLecture, setSelectedLecture] = useState(lectures[0]);
+  const [fullscreen, setFullscreen] = useState(false);
+  const isFullScreen = fullscreenProp ?? fullscreen;
   const [activeSeconds, setActiveSeconds] = useState(0);
   const [customUrl, setCustomUrl] = useState('');
+  const [linkError, setLinkError] = useState('');
   const [lectureNotes, setLectureNotes] = useState('');
+  const [noteStatus, setNoteStatus] = useState('');
   const [pinnedTimestamps, setPinnedTimestamps] = useState([]);
   const [showBottomNotes, setShowBottomNotes] = useState(true);
 
@@ -61,6 +80,7 @@ export default function VideoTunnel({ isFullScreen, onToggleFullScreen }) {
   useEffect(() => {
     const handleFsChange = () => {
       const isCurrentlyFs = Boolean(document.fullscreenElement);
+      setFullscreen(isCurrentlyFs);
       if (isCurrentlyFs !== isFullScreen && onToggleFullScreen) {
         onToggleFullScreen();
       }
@@ -71,33 +91,35 @@ export default function VideoTunnel({ isFullScreen, onToggleFullScreen }) {
 
   const handleFullScreenToggle = () => {
     if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen().catch(() => {});
+      document.documentElement.requestFullscreen?.().catch(() => {});
     } else {
       if (document.exitFullscreen) {
         document.exitFullscreen().catch(() => {});
       }
     }
-    if (onToggleFullScreen) onToggleFullScreen();
   };
 
   const handleLoadCustomUrl = (e) => {
     e.preventDefault();
-    if (!customUrl.trim()) return;
-
     let videoId = customUrl.trim();
-    if (customUrl.includes('v=')) {
-      videoId = customUrl.split('v=')[1]?.split('&')[0];
-    } else if (customUrl.includes('youtu.be/')) {
-      videoId = customUrl.split('youtu.be/')[1]?.split('?')[0];
+    if (!/^[\w-]{11}$/.test(videoId)) {
+      try {
+        const url = new URL(/^https?:\/\//i.test(videoId) ? videoId : `https://${videoId}`);
+        const [, section, id] = url.pathname.split('/');
+        if (url.hostname === 'youtu.be') videoId = section;
+        else if (['youtube.com', 'www.youtube.com', 'm.youtube.com'].includes(url.hostname)) {
+          videoId = section === 'watch' ? url.searchParams.get('v') : ['embed', 'live', 'shorts'].includes(section) ? id : null;
+        }
+      } catch {
+        videoId = null;
+      }
     }
-
-    if (videoId) {
+    if (videoId && /^[\w-]{11}$/.test(videoId)) {
       setSelectedLecture({
         id: `custom-${Date.now()}`,
         subject: 'Custom',
         chapter: 'Pasted Stream',
         title: 'Custom YouTube Lecture',
-        duration: 'Live',
         embedId: videoId,
         timestamps: [
           { time: '00:00', seconds: 0, label: 'Start of Lecture' }
@@ -105,6 +127,10 @@ export default function VideoTunnel({ isFullScreen, onToggleFullScreen }) {
       });
       setActiveSeconds(0);
       setCustomUrl('');
+      setLinkError('');
+      setPinnedTimestamps([]);
+    } else {
+      setLinkError('Enter a valid YouTube video link or ID.');
     }
   };
 
@@ -125,21 +151,22 @@ export default function VideoTunnel({ isFullScreen, onToggleFullScreen }) {
     <div style={{
       width: '100%',
       height: '100%',
-      backgroundColor: '#0f0f0f',
-      color: '#f1f1f1',
+      backgroundColor: colors.surface,
+      color: colors.text,
+      border: `1px solid ${colors.border}`,
       borderRadius: isFullScreen ? '0px' : '20px',
       display: 'flex',
       flexDirection: 'column',
       overflow: 'hidden',
-      fontFamily: '"Roboto", -apple-system, BlinkMacSystemFont, sans-serif',
+      fontFamily: 'var(--font-body)',
       boxSizing: 'border-box'
     }}>
       
       {/* ================= 1. HEADER CONTROL BAR ================= */}
       <div style={{
         padding: '12px 24px',
-        backgroundColor: '#1f1f1f',
-        borderBottom: '1px solid #2f2f2f',
+        backgroundColor: colors.panel,
+        borderBottom: `1px solid ${colors.border}`,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
@@ -150,12 +177,12 @@ export default function VideoTunnel({ isFullScreen, onToggleFullScreen }) {
         {/* Left: Active Chapter Info */}
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{ fontSize: '10px', fontWeight: 900, backgroundColor: '#3ea6ff', color: '#0f0f0f', padding: '1px 6px', borderRadius: '4px' }}>
+            <span style={{ fontSize: '10px', fontWeight: 900, backgroundColor: colors.accent, color: colors.accentText, padding: '2px 8px', borderRadius: '999px' }}>
               {selectedLecture.subject}
             </span>
-            <span style={{ fontSize: '11px', color: '#aaaaaa' }}>{selectedLecture.chapter}</span>
+            <span style={{ fontSize: '11px', color: colors.muted }}>{selectedLecture.chapter}</span>
           </div>
-          <h2 style={{ fontSize: '14px', fontWeight: 800, margin: '2px 0 0 0', color: '#f1f1f1' }}>
+          <h2 style={{ fontSize: '16px', fontWeight: 800, margin: '4px 0 0', color: colors.text }}>
             {selectedLecture.title}
           </h2>
         </div>
@@ -166,25 +193,25 @@ export default function VideoTunnel({ isFullScreen, onToggleFullScreen }) {
             <input
               type="text"
               value={customUrl}
-              onChange={(e) => setCustomUrl(e.target.value)}
+              onChange={(e) => { setCustomUrl(e.target.value); setLinkError(''); }}
+              aria-label="YouTube lecture link or video ID"
               placeholder="Paste YouTube Link / ID..."
               style={{
-                backgroundColor: '#121212',
-                border: '1px solid #3f3f3f',
+                backgroundColor: colors.field,
+                border: `1px solid ${colors.border}`,
                 borderRadius: '6px',
                 padding: '5px 10px',
-                color: '#f1f1f1',
+                color: colors.text,
                 fontSize: '11px',
-                outline: 'none',
                 width: '170px'
               }}
             />
             <button
               type="submit"
               style={{
-                backgroundColor: '#272727',
-                border: '1px solid #3f3f3f',
-                color: '#f1f1f1',
+                backgroundColor: colors.control,
+                border: `1px solid ${colors.border}`,
+                color: colors.text,
                 padding: '5px 10px',
                 borderRadius: '6px',
                 fontSize: '11px',
@@ -196,40 +223,42 @@ export default function VideoTunnel({ isFullScreen, onToggleFullScreen }) {
             </button>
           </form>
 
-          <select
+          {(lectures.length > 1 || selectedLecture.id.startsWith('custom-')) && <select
+            aria-label="Choose a lecture"
             value={selectedLecture.id}
             onChange={(e) => {
-              const lec = LECTURE_SERIES.find((l) => l.id === e.target.value);
+              const lec = lectures.find((l) => l.id === e.target.value);
               if (lec) {
                 setSelectedLecture(lec);
                 setActiveSeconds(0);
+                setPinnedTimestamps([]);
               }
             }}
             style={{
-              backgroundColor: '#272727',
-              border: '1px solid #3f3f3f',
-              color: '#f1f1f1',
+              backgroundColor: colors.control,
+              border: `1px solid ${colors.border}`,
+              color: colors.text,
               borderRadius: '6px',
               padding: '5px 8px',
               fontSize: '11px',
               fontWeight: 700,
-              outline: 'none',
               cursor: 'pointer'
             }}
           >
-            {LECTURE_SERIES.map((l) => (
+            {selectedLecture.id.startsWith('custom-') && <option value={selectedLecture.id}>Custom lecture</option>}
+            {lectures.map((l) => (
               <option key={l.id} value={l.id}>
-                {l.subject}: {l.chapter.split(':')[0]}
+                {l.subject} · {l.chapter}
               </option>
             ))}
-          </select>
+          </select>}
 
           <button
             onClick={() => setShowBottomNotes((v) => !v)}
             style={{
-              backgroundColor: showBottomNotes ? '#3ea6ff' : '#272727',
-              border: '1px solid #3f3f3f',
-              color: showBottomNotes ? '#0f0f0f' : '#f1f1f1',
+              backgroundColor: showBottomNotes ? colors.accent : colors.control,
+              border: `1px solid ${colors.border}`,
+              color: showBottomNotes ? colors.accentText : colors.text,
               padding: '5px 12px',
               borderRadius: '6px',
               fontSize: '11px',
@@ -244,9 +273,9 @@ export default function VideoTunnel({ isFullScreen, onToggleFullScreen }) {
           <button
             onClick={handleFullScreenToggle}
             style={{
-              backgroundColor: isFullScreen ? '#3ea6ff' : '#272727',
-              border: '1px solid #3f3f3f',
-              color: isFullScreen ? '#0f0f0f' : '#f1f1f1',
+              backgroundColor: isFullScreen ? colors.accent : colors.control,
+              border: `1px solid ${colors.border}`,
+              color: isFullScreen ? colors.accentText : colors.text,
               padding: '5px 14px',
               borderRadius: '6px',
               fontSize: '11px',
@@ -258,13 +287,15 @@ export default function VideoTunnel({ isFullScreen, onToggleFullScreen }) {
           </button>
         </div>
       </div>
+      {linkError && <p role="alert" style={{ padding: '8px 20px', color: colors.error }}>{linkError}</p>}
 
       {/* ================= 2. UPPER VIDEO PLAYER ================= */}
       <div style={{
-        flex: showBottomNotes ? '1 1 60%' : '1 1 100%',
+        flex: 'none',
+        width: '100%',
         backgroundColor: '#000000',
         position: 'relative',
-        minHeight: '280px',
+        aspectRatio: '16 / 9',
         overflow: 'hidden'
       }}>
         <iframe
@@ -274,6 +305,8 @@ export default function VideoTunnel({ isFullScreen, onToggleFullScreen }) {
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
           style={{
+            position: 'absolute',
+            inset: 0,
             width: '100%',
             height: '100%',
             border: 'none',
@@ -281,15 +314,16 @@ export default function VideoTunnel({ isFullScreen, onToggleFullScreen }) {
           }}
         />
       </div>
+      <a href={`https://www.youtube.com/watch?v=${selectedLecture.embedId}`} target="_blank" rel="noreferrer" style={{ alignSelf: 'flex-end', padding: '8px 20px', color: colors.link, fontSize: '12px' }}>Watch on YouTube</a>
 
       {/* ================= 3. LOWER NOTES & TIMESTAMPS CONSOLE ================= */}
       {showBottomNotes && (
         <div style={{
-          height: '240px',
-          backgroundColor: '#1f1f1f',
-          borderTop: '2px solid #2f2f2f',
+          minHeight: '240px',
+          backgroundColor: colors.panel,
+          borderTop: `1px solid ${colors.border}`,
           display: 'grid',
-          gridTemplateColumns: '1.2fr 1fr',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(230px, 100%), 1fr))',
           gap: '16px',
           padding: '14px 20px',
           boxSizing: 'border-box',
@@ -298,12 +332,12 @@ export default function VideoTunnel({ isFullScreen, onToggleFullScreen }) {
         }}>
           
           {/* Bottom Left: Chapters & Pinned Items */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', overflowY: 'auto' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', maxHeight: '215px', overflowY: 'auto' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '11px', fontWeight: 800, color: '#aaaaaa', textTransform: 'uppercase' }}>
+              <span style={{ fontSize: '11px', fontWeight: 800, color: colors.muted, textTransform: 'uppercase' }}>
                 Interactive Timestamps (Click to Jump)
               </span>
-              <span style={{ fontSize: '10.5px', color: '#aaaaaa' }}>{selectedLecture.duration}</span>
+              <span style={{ fontSize: '10.5px', color: colors.muted }}>{selectedLecture.duration}</span>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
@@ -313,33 +347,33 @@ export default function VideoTunnel({ isFullScreen, onToggleFullScreen }) {
                   style={{
                     padding: '6px 10px',
                     borderRadius: '6px',
-                    backgroundColor: '#272727',
-                    border: '1px solid #333333',
+                    backgroundColor: colors.control,
+                    border: `1px solid ${colors.border}`,
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     gap: '8px'
                   }}
                 >
-                  <div
+                  <button type="button"
                     onClick={() => handleTimestampJump(ts.seconds)}
-                    style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', flex: 1 }}
+                    style={{ background: 'none', border: 0, textAlign: 'left', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', flex: 1 }}
                   >
-                    <span style={{ fontSize: '11px', fontFamily: 'monospace', color: '#3ea6ff', fontWeight: 800 }}>
+                    <span style={{ fontSize: '11px', fontFamily: 'monospace', color: colors.link, fontWeight: 800 }}>
                       {ts.time}
                     </span>
-                    <span style={{ fontSize: '11px', color: '#f1f1f1', fontWeight: 500 }}>
+                    <span style={{ fontSize: '11px', color: colors.text, fontWeight: 500 }}>
                       {ts.label}
                     </span>
-                  </div>
+                  </button>
 
                   <button
                     onClick={() => handlePinCurrentTime(ts.label, ts.time)}
                     style={{
                       background: 'none',
-                      border: '1px solid #3f3f3f',
+                      border: `1px solid ${colors.border}`,
                       borderRadius: '4px',
-                      color: '#aaaaaa',
+                      color: colors.muted,
                       fontSize: '9.5px',
                       padding: '2px 6px',
                       fontWeight: 700,
@@ -359,9 +393,9 @@ export default function VideoTunnel({ isFullScreen, onToggleFullScreen }) {
                     key={item.id}
                     style={{
                       fontSize: '10px',
-                      backgroundColor: '#2b2313',
-                      border: '1px solid #5a431c',
-                      color: '#fef08a',
+                      backgroundColor: colors.pin,
+                      border: `1px solid ${colors.pinBorder}`,
+                      color: colors.pinText,
                       padding: '2px 6px',
                       borderRadius: '4px'
                     }}
@@ -376,37 +410,44 @@ export default function VideoTunnel({ isFullScreen, onToggleFullScreen }) {
           {/* Bottom Right: In-Lecture Formula Scratchpad */}
           <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', height: '100%' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-              <span style={{ fontSize: '11px', fontWeight: 800, color: '#aaaaaa', textTransform: 'uppercase' }}>
+              <span style={{ fontSize: '11px', fontWeight: 800, color: colors.muted, textTransform: 'uppercase' }}>
                 In-Lecture Formula Scratchpad
               </span>
-              <span style={{ fontSize: '10px', color: '#666666' }}>Auto-saves to Keep Notes</span>
+              {noteStatus && <span role="status" style={{ fontSize: '10px', color: colors.link }}>{noteStatus}</span>}
             </div>
 
             <textarea
               value={lectureNotes}
-              onChange={(e) => setLectureNotes(e.target.value)}
+              onChange={(e) => { setLectureNotes(e.target.value); setNoteStatus(''); }}
               placeholder="Write derivations, formulas, or key insights while watching..."
               style={{
                 flex: 1,
                 width: '100%',
-                backgroundColor: '#0f0f0f',
-                border: '1px solid #3f3f3f',
+                minHeight: '100px',
+                backgroundColor: colors.field,
+                border: `1px solid ${colors.border}`,
                 borderRadius: '8px',
                 padding: '8px 10px',
                 fontSize: '12px',
-                color: '#f1f1f1',
-                outline: 'none',
+                color: colors.text,
                 resize: 'none',
-                fontFamily: '"Roboto", sans-serif',
+                fontFamily: 'var(--font-body)',
                 lineHeight: 1.5,
                 boxSizing: 'border-box'
               }}
             />
 
             <button
+              disabled={!lectureNotes.trim()}
               onClick={() => {
                 if (!lectureNotes.trim()) return;
                 try {
+                  if (onSaveNote) {
+                    onSaveNote(selectedLecture, lectureNotes.trim());
+                    setNoteStatus('Added to Keep Notes');
+                    setLectureNotes('');
+                    return;
+                  }
                   const existing = JSON.parse(localStorage.getItem('gnosis_keep_notes') || '[]');
                   const newNote = {
                     id: `note-${Date.now()}`,
@@ -421,10 +462,10 @@ export default function VideoTunnel({ isFullScreen, onToggleFullScreen }) {
                     updatedAt: 'Just now'
                   };
                   localStorage.setItem('gnosis_keep_notes', JSON.stringify([newNote, ...existing]));
-                  alert('Saved directly into your Google Keep Notes board!');
+                  setNoteStatus('Saved in this browser');
                   setLectureNotes('');
                 } catch {
-                  alert('Saved to local session.');
+                  setNoteStatus('Could not save this note');
                 }
               }}
               style={{
@@ -432,15 +473,15 @@ export default function VideoTunnel({ isFullScreen, onToggleFullScreen }) {
                 width: '100%',
                 padding: '7px',
                 borderRadius: '6px',
-                backgroundColor: '#3ea6ff',
-                color: '#0f0f0f',
+                backgroundColor: colors.accent,
+                color: colors.accentText,
                 border: 'none',
                 fontSize: '11.5px',
                 fontWeight: 800,
                 cursor: 'pointer'
               }}
             >
-              Save to Keep Notes
+              {onSaveNote ? 'Save to Keep Notes' : 'Save note'}
             </button>
           </div>
 

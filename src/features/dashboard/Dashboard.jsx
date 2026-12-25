@@ -8,23 +8,8 @@ import {
   BookOpen, 
   PlaySquare, 
   LogOut, 
-  Smartphone, 
   Search, 
-  Bell, 
-  ArrowUpRight, 
-  ArrowUp, 
-  Calendar as CalendarIcon, 
-  Video, 
-  Pause, 
-  Play, 
-  Square, 
-  ChevronLeft, 
-  ChevronRight, 
-  BookMarked, 
-  Dna, 
   Binary, 
-  Zap, 
-  Sparkles, 
   PanelLeftClose, 
   PanelLeftOpen, 
   User, 
@@ -43,11 +28,16 @@ import {
   ListOrdered,
   Heading2,
   ArrowLeft,
-  CheckCircle2,
   Atom
 } from 'lucide-react';
 import Profile from '../profile/Profile';
 import '../../styles/tokens.css';
+import StudyOverview from './StudyOverview';
+import { Moon, Sun } from 'lucide-react';
+import './night.css';
+const NcertHub = React.lazy(() => import('../ncert/NcertHub'));
+const Quiz = React.lazy(() => import('../quiz/Quiz'));
+const HindiVideoLibrary = React.lazy(() => import('../player/HindiVideoLibrary'));
 
 const COLOR_PRESETS = [
   { id: 'yellow', label: 'Buttercup', bg: '#fef9c3', border: '#fde047', text: '#854d0e', iconBg: '#fef08a' },
@@ -181,12 +171,35 @@ const DEFAULT_SUBJECTS = [
   { id: 'cs', name: 'Comp Science' }
 ];
 
-export default function Dashboard({ onNavigate, user, onLogout }) {
+export default function Dashboard({ onNavigate, user, onLogout, initialView = 'dashboard' }) {
+  const [dark, setDark] = useState(() => {
+    try {
+      const saved = localStorage.getItem('gnosis.dashboard.theme');
+      if (saved) return saved === 'dark';
+    } catch {}
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  });
+  function switchTheme() {
+    setDark(!dark);
+    try { localStorage.setItem('gnosis.dashboard.theme', dark ? 'light' : 'dark'); } catch {}
+  }
   const baseUrl = import.meta.env.BASE_URL || '/';
 
   // Navigation state
-  const [activeView, setActiveView] = useState('dashboard');
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [lecture, setLecture] = useState(null);
+  const [practiceConfig, setPracticeConfig] = useState(null);
+  const [resume, setResume] = useState(null);
+  const readingKey = 'gnosis.reading.' + (user?.uid ? 'user.' + user.uid : 'guest');
+  let bookmark;
+  try { bookmark = JSON.parse(localStorage.getItem(readingKey)); } catch {}
+  function practice(config) { setPracticeConfig(config); setActiveView('quiz'); }
+  const [activeView, setActiveView] = useState(initialView);
+  useEffect(() => {
+    if (activeView !== 'player') setLecture(null);
+    if (activeView !== 'quiz') setPracticeConfig(null);
+    if (activeView !== 'ncert') setResume(null);
+  }, [activeView]);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(() => window.innerWidth > 760);
 
   // Dynamic Avatar State
   const [currentAvatar, setCurrentAvatar] = useState(() => {
@@ -213,22 +226,11 @@ export default function Dashboard({ onNavigate, user, onLogout }) {
     };
   }, [user]);
 
-  // Notifications State
-  const [isNotifOpen, setIsNotifOpen] = useState(false);
-  const [notifications, setNotifications] = useState([
-    { id: 1, title: 'JEE Main 2027 Full Mock Ready', time: '10m ago', unread: true },
-    { id: 2, title: 'Wave Optics Telemetry Synced', time: '1h ago', unread: true },
-    { id: 3, title: 'Study streak milestone: 12 days continuous', time: '1d ago', unread: false }
-  ]);
 
   // Subjects Filter
   const [subjects, setSubjects] = useState(DEFAULT_SUBJECTS);
   const [selectedSubject, setSelectedSubject] = useState('all');
 
-  // Time Tracker State
-  const [trackerSeconds, setTrackerSeconds] = useState(5048);
-  const [isTrackerRunning, setIsTrackerRunning] = useState(true);
-  const [selectedDate, setSelectedDate] = useState(28);
 
   // Notes & Folders State with fallback persistence
   const [folders, setFolders] = useState(() => {
@@ -258,6 +260,7 @@ export default function Dashboard({ onNavigate, user, onLogout }) {
   }, [notes]);
 
   // Upload/Sync preloaded notes & folders to Cloud Firestore if logged in
+  const [cloudProfile, setCloudProfile] = useState(null);
   useEffect(() => {
     if (!user?.uid) return;
 
@@ -267,6 +270,7 @@ export default function Dashboard({ onNavigate, user, onLogout }) {
         const { doc, getDoc, setDoc } = await import('firebase/firestore');
         const userRef = doc(db, 'users', user.uid);
         const snap = await getDoc(userRef);
+        setCloudProfile({ uid: user.uid, name: snap.data()?.profile?.name });
 
         if (snap.exists() && snap.data().notes && snap.data().notes.length > 0) {
           setNotes(snap.data().notes);
@@ -304,25 +308,6 @@ export default function Dashboard({ onNavigate, user, onLogout }) {
   const [newFolderSubject, setNewFolderSubject] = useState('Physics');
   const [newFolderColor, setNewFolderColor] = useState('mint');
 
-  useEffect(() => {
-    let timer = null;
-    if (isTrackerRunning) {
-      timer = setInterval(() => setTrackerSeconds((s) => s + 1), 1000);
-    }
-    return () => clearInterval(timer);
-  }, [isTrackerRunning]);
-
-  const formatTimer = (total) => {
-    const hrs = String(Math.floor(total / 3600)).padStart(2, '0');
-    const mins = String(Math.floor((total % 3600) / 60)).padStart(2, '0');
-    const secs = String(total % 60).padStart(2, '0');
-    return `${hrs}:${mins}:${secs}`;
-  };
-
-  const openNcertTab = () => {
-    const origin = window.location.href.split('?')[0].split('#')[0];
-    window.open(`${origin}?page=ncert#ncert`, '_blank');
-  };
 
   const handleAddBooklet = () => {
     const name = window.prompt('Enter new subject / booklet title:');
@@ -474,28 +459,19 @@ export default function Dashboard({ onNavigate, user, onLogout }) {
     return matchesSearch && matchesSubject;
   });
 
-  const daysInMonth = Array.from({ length: 31 }, (_, i) => i + 1);
-
-  const texturedButtonStyle = {
-    background: 'linear-gradient(180deg, #1d6a3b 0%, #14532d 100%)',
-    boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.25), 0 4px 14px rgba(20, 83, 45, 0.28)',
-    color: '#ffffff',
-    border: 'none',
-    cursor: 'pointer'
-  };
 
   if (activeView === 'profile') {
     return (
-      <Profile 
+      <div data-study-theme={dark ? 'dark' : 'light'}><Profile 
         user={user} 
         onBackToDashboard={() => setActiveView('dashboard')} 
         onLogout={onLogout} 
-      />
+      /></div>
     );
   }
 
   return (
-    <div style={{ 
+    <div data-study-theme={dark ? 'dark' : 'light'} className={activeView === 'ncert' ? 'ncert-dashboard' : activeView === 'quiz' ? 'quiz-dashboard' : activeView === 'dashboard' ? 'study-shell' : undefined} style={{
       backgroundColor: '#e9ede9', 
       width: '100vw',
       minHeight: '100vh',
@@ -548,7 +524,7 @@ export default function Dashboard({ onNavigate, user, onLogout }) {
                   <span style={{ fontSize: '20px', fontWeight: 900, fontFamily: 'var(--font-heading)', color: '#18181b', letterSpacing: '-0.5px' }}>
                     Gnosis
                   </span>
-                  <span style={{ fontSize: '10px', fontWeight: 800, backgroundColor: '#eef9f2', color: '#14532d', padding: '2px 7px', borderRadius: '9999px' }}>
+                  <span className="study-sidebar-badge" style={{ fontSize: '10px', fontWeight: 800, padding: '2px 7px', borderRadius: '9999px' }}>
                     EDU
                   </span>
                 </div>
@@ -574,220 +550,28 @@ export default function Dashboard({ onNavigate, user, onLogout }) {
               </button>
             </div>
 
-            {/* Menu Links */}
-            <div style={{ marginBottom: '16px' }}>
-              <p style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.8px', textTransform: 'uppercase', color: '#a1a1aa', padding: '0 8px', marginBottom: '8px' }}>
-                Menu
-              </p>
-              <nav style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
-                <button 
-                  onClick={() => { setActiveView('dashboard'); setActiveFolderId(null); }}
-                  style={{
-                    width: '100%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '12px',
-                    padding: '11px 14px',
-                    borderRadius: '16px',
-                    backgroundColor: activeView === 'dashboard' ? '#f5f5f1' : 'transparent',
-                    color: activeView === 'dashboard' ? '#14532d' : '#52525b',
-                    border: 'none',
-                    fontWeight: 700,
-                    fontSize: '13px',
-                    textAlign: 'left',
-                    cursor: 'pointer'
-                  }}
-                >
-                  <LayoutGrid size={18} color={activeView === 'dashboard' ? '#15803d' : '#a1a1aa'} />
-                  <span>Dashboard</span>
-                  {activeView === 'dashboard' && (
-                    <span style={{ marginLeft: 'auto', width: '5px', height: '18px', borderRadius: '9999px', backgroundColor: '#15803d' }}></span>
-                  )}
-                </button>
+            {[
+              ['Workspace', [['dashboard', 'Dashboard', LayoutGrid]]],
+              ['Study tools', [['ncert', 'NCERT Hub', BookOpen], ['player', 'Videos', PlaySquare], ['quiz', 'Quiz', HelpCircle], ['notes', 'Keep notes', FileEdit], ['socratic', 'Socratic AI', BrainCircuit]]],
+              ['Account', [['profile', 'Profile', User], ['logout', 'Logout', LogOut]]]
+            ].map(([group, links]) => <nav className="gn-sidebar-group" aria-label={group} key={group}>
+              <h2>{group}</h2>
+              {links.map(([view, label, Icon]) => <button key={view} aria-current={activeView === view ? 'page' : undefined}
+                onClick={() => {
+                  if (view === 'logout') { if (onLogout) onLogout(); else onNavigate?.('home'); return; }
+                  setActiveView(view);
+                  if (view === 'notes' || view === 'dashboard') setActiveFolderId(null);
+                  if (window.innerWidth <= 760) setIsSidebarOpen(false);
+                }}>
+                <Icon size={18} aria-hidden="true"/><span>{label}</span>
+                {view === 'notes' && <small className="study-sidebar-badge">{notes.length}</small>}
+                {view === 'socratic' && <small className="gn-soon">Soon</small>}
+              </button>)}
+            </nav>)}
 
-                <button 
-                  onClick={() => { setActiveView('notes'); setActiveFolderId(null); }}
-                  style={{
-                    width: '100%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '12px',
-                    padding: '11px 14px',
-                    borderRadius: '16px',
-                    backgroundColor: activeView === 'notes' ? '#f5f5f1' : 'transparent',
-                    color: activeView === 'notes' ? '#14532d' : '#52525b',
-                    border: 'none',
-                    fontWeight: 600,
-                    fontSize: '13px',
-                    textAlign: 'left',
-                    cursor: 'pointer'
-                  }}
-                >
-                  <FileEdit size={18} color={activeView === 'notes' ? '#15803d' : '#a1a1aa'} />
-                  <span>Keep notes</span>
-                  <span className="num-bold" style={{ marginLeft: 'auto', fontSize: '11px', backgroundColor: '#eef9f2', color: '#14532d', padding: '2px 8px', borderRadius: '9999px' }}>
-                    {notes.length}
-                  </span>
-                </button>
-
-                {/* 1. Live Quiz with SOON badge */}
-                <button 
-                  onClick={() => setActiveView('quiz')}
-                  style={{
-                    width: '100%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '12px',
-                    padding: '11px 14px',
-                    borderRadius: '16px',
-                    backgroundColor: activeView === 'quiz' ? '#f5f5f1' : 'transparent',
-                    color: activeView === 'quiz' ? '#14532d' : '#52525b',
-                    border: 'none',
-                    fontWeight: 600,
-                    fontSize: '13px',
-                    textAlign: 'left',
-                    cursor: 'pointer'
-                  }}
-                >
-                  <HelpCircle size={18} color={activeView === 'quiz' ? '#15803d' : '#a1a1aa'} />
-                  <span>Live Quiz</span>
-                  <span style={{ marginLeft: 'auto', fontSize: '9px', fontWeight: 800, backgroundColor: '#fef3c7', color: '#b45309', padding: '2px 6px', borderRadius: '9999px' }}>SOON</span>
-                </button>
-
-                {/* 2. Socratic AI with SOON badge */}
-                <button 
-                  onClick={() => setActiveView('socratic')}
-                  style={{
-                    width: '100%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '12px',
-                    padding: '11px 14px',
-                    borderRadius: '16px',
-                    backgroundColor: activeView === 'socratic' ? '#f5f5f1' : 'transparent',
-                    color: activeView === 'socratic' ? '#14532d' : '#52525b',
-                    border: 'none',
-                    fontWeight: 600,
-                    fontSize: '13px',
-                    textAlign: 'left',
-                    cursor: 'pointer'
-                  }}
-                >
-                  <BrainCircuit size={18} color={activeView === 'socratic' ? '#15803d' : '#a1a1aa'} />
-                  <span>Socratic AI</span>
-                  <span style={{ marginLeft: 'auto', fontSize: '9px', fontWeight: 800, backgroundColor: '#fef3c7', color: '#b45309', padding: '2px 6px', borderRadius: '9999px' }}>SOON</span>
-                </button>
-              </nav>
-            </div>
-
-            <div style={{ marginTop: '54px' }}>
-              <p style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.8px', textTransform: 'uppercase', color: '#a1a1aa', padding: '0 8px', marginBottom: '8px' }}>
-                General
-              </p>
-              <nav style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
-                <button 
-                  onClick={() => setActiveView('profile')}
-                  style={{ 
-                    width: '100%', 
-                    display: 'flex', 
-                    alignItems: 'center', 
-                    gap: '12px', 
-                    padding: '10px 14px', 
-                    borderRadius: '16px', 
-                    backgroundColor: activeView === 'profile' ? '#f5f5f1' : 'transparent', 
-                    color: activeView === 'profile' ? '#14532d' : '#52525b', 
-                    border: 'none', 
-                    fontWeight: 600, 
-                    fontSize: '13px', 
-                    textAlign: 'left', 
-                    cursor: 'pointer' 
-                  }}
-                >
-                  <User size={18} color={activeView === 'profile' ? '#14532d' : '#a1a1aa'} />
-                  <span>Profile</span>
-                </button>
-
-                <button 
-                  onClick={openNcertTab}
-                  style={{ width: '100%', display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 14px', borderRadius: '16px', backgroundColor: 'transparent', color: '#52525b', border: 'none', fontWeight: 500, fontSize: '13px', textAlign: 'left', cursor: 'pointer' }}
-                >
-                  <BookOpen size={18} color="#a1a1aa" />
-                  <span>NCERT Hub</span>
-                  <ArrowUpRight size={14} color="#a1a1aa" style={{ marginLeft: 'auto' }} />
-                </button>
-
-                {/* 3. Videos with SOON badge */}
-                <button 
-                  onClick={() => setActiveView('player')}
-                  style={{ 
-                    width: '100%', 
-                    display: 'flex', 
-                    alignItems: 'center', 
-                    gap: '12px', 
-                    padding: '10px 14px', 
-                    borderRadius: '16px', 
-                    backgroundColor: activeView === 'player' ? '#f5f5f1' : 'transparent', 
-                    color: activeView === 'player' ? '#14532d' : '#52525b', 
-                    border: 'none', 
-                    fontWeight: 500, 
-                    fontSize: '13px', 
-                    textAlign: 'left', 
-                    cursor: 'pointer' 
-                  }}
-                >
-                  <PlaySquare size={18} color="#a1a1aa" />
-                  <span>Videos</span>
-                  <span style={{ marginLeft: 'auto', fontSize: '9px', fontWeight: 800, backgroundColor: '#fef3c7', color: '#b45309', padding: '2px 6px', borderRadius: '9999px' }}>SOON</span>
-                </button>
-
-                <button 
-                  onClick={() => {
-                    if (onLogout) onLogout();
-                    else if (onNavigate) onNavigate('home');
-                  }}
-                  style={{ width: '100%', display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 14px', borderRadius: '16px', backgroundColor: 'transparent', color: '#52525b', border: 'none', fontWeight: 500, fontSize: '13px', textAlign: 'left', cursor: 'pointer' }}
-                >
-                  <LogOut size={18} color="#a1a1aa" />
-                  <span>Logout</span>
-                </button>
-              </nav>
-            </div>
           </div>
 
-          <div style={{
-            color: '#ffffff',
-            padding: '18px',
-            borderRadius: '24px',
-            backgroundImage: `url('${baseUrl}green001.jpg'), url('${baseUrl}green001.png')`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            backgroundColor: '#14532d',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '8px',
-            marginTop: '20px'
-          }}>
-            <div style={{ width: '30px', height: '30px', borderRadius: '10px', backgroundColor: 'rgba(0,0,0,0.3)', backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <Smartphone size={17} color="#ffffff" />
-            </div>
-            <h4 style={{ fontSize: '13px', fontWeight: 800, fontFamily: 'var(--font-heading)', margin: 0, textShadow: '0 2px 4px rgba(0,0,0,0.6)' }}>Download our Mobile App</h4>
-            <p style={{ fontSize: '11px', color: '#f1f5f9', lineHeight: 1.35, margin: 0, textShadow: '0 1px 3px rgba(0,0,0,0.6)' }}>Practice PYQs anywhere and anytime.</p>
-            <button style={{
-              marginTop: '4px',
-              width: '100%',
-              padding: '9px',
-              borderRadius: '12px',
-              backgroundColor: '#ffffff',
-              color: '#0d381e',
-              border: 'none',
-              fontWeight: 800,
-              fontSize: '11.5px',
-              boxShadow: '0 4px 12px rgba(0,0,0,0.2)',
-              cursor: 'pointer'
-            }}>
-              Download
-            </button>
-          </div>
+
         </aside>
       ) : (
         <button
@@ -826,7 +610,7 @@ export default function Dashboard({ onNavigate, user, onLogout }) {
       }}>
         
         {/* UNIVERSAL TOP HEADER */}
-        <header style={{
+        <header className={isSidebarOpen ? undefined : "study-collapsed"} style={{
           backgroundColor: '#ffffff',
           borderRadius: '26px',
           border: '1px solid rgba(0,0,0,0.04)',
@@ -849,17 +633,18 @@ export default function Dashboard({ onNavigate, user, onLogout }) {
             margin: 0,
             flexShrink: 0
           }}>
-            {activeView === 'dashboard' ? 'Dashboard' : activeView === 'notes' ? (activeFolderId ? currentFolder?.name : 'Keep Notes') : activeView === 'quiz' ? 'Live Quiz' : activeView === 'socratic' ? 'Socratic AI Engine' : 'Video Tunneling'}
+            {activeView === 'dashboard' ? 'Dashboard' : activeView === 'notes' ? (activeFolderId ? currentFolder?.name : 'Keep Notes') : activeView === 'ncert' ? 'NCERT Hub' : activeView === 'quiz' ? 'Quiz' : activeView === 'socratic' ? 'Socratic AI Engine' : 'Hindi & Hinglish Videos'}
           </h1>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div style={{ position: 'relative', width: '280px', display: 'flex', alignItems: 'center' }}>
+            {activeView === 'notes' ? <div style={{ position: 'relative', width: 'min(280px, 35vw)', display: 'flex', alignItems: 'center' }}>
               <Search size={16} color="#18181b" style={{ position: 'absolute', left: '16px', pointerEvents: 'none' }} />
               <input 
                 type="text" 
-                placeholder={activeView === 'notes' ? "Search notes or formulas..." : "Search task..."}
-                value={activeView === 'notes' ? searchQuery : ''}
-                onChange={e => activeView === 'notes' && setSearchQuery(e.target.value)}
+                placeholder="Search notes or formulas..."
+                aria-label="Search notes"
+                value={searchQuery}
+                onChange={e => setSearchQuery(e.target.value)}
                 style={{
                   width: '100%',
                   padding: '9px 18px 9px 42px',
@@ -874,72 +659,12 @@ export default function Dashboard({ onNavigate, user, onLogout }) {
               />
             </div>
 
-            {/* Notification Bell Dropdown */}
-            <div style={{ position: 'relative' }}>
-              <button 
-                onClick={() => setIsNotifOpen(!isNotifOpen)}
-                style={{ 
-                  width: '38px', 
-                  height: '38px', 
-                  borderRadius: '50%', 
-                  backgroundColor: '#f5f5f1', 
-                  border: 'none', 
-                  display: 'flex', 
-                  alignItems: 'center', 
-                  justifyContent: 'center', 
-                  color: '#18181b', 
-                  cursor: 'pointer', 
-                  position: 'relative'
-                }}
-              >
-                <Bell size={17} />
-                <span style={{ 
-                  position: 'absolute', 
-                  top: '8px', 
-                  right: '8px', 
-                  width: '6px', 
-                  height: '6px', 
-                  borderRadius: '50%', 
-                  backgroundColor: '#ef4444' 
-                }}></span>
-              </button>
-
-              {isNotifOpen && (
-                <div style={{
-                  position: 'absolute',
-                  top: '46px',
-                  right: '0',
-                  width: '280px',
-                  backgroundColor: '#ffffff',
-                  borderRadius: '18px',
-                  boxShadow: '0 12px 36px rgba(0,0,0,0.14)',
-                  border: '1px solid #e2e8f0',
-                  padding: '12px',
-                  zIndex: 999
-                }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '4px 8px 8px 8px', borderBottom: '1px solid #f1f5f9' }}>
-                    <span style={{ fontSize: '12px', fontWeight: 800 }}>Notifications</span>
-                    <span 
-                      style={{ fontSize: '10px', color: '#15803d', fontWeight: 700, cursor: 'pointer' }} 
-                      onClick={() => setNotifications(prev => prev.map(n => ({...n, unread: false})))}
-                    >
-                      Mark all read
-                    </span>
-                  </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginTop: '8px' }}>
-                    {notifications.map(n => (
-                      <div key={n.id} style={{ padding: '8px', borderRadius: '10px', backgroundColor: n.unread ? '#f8fafc' : '#ffffff', border: '1px solid #f1f5f9' }}>
-                        <div style={{ fontSize: '11.5px', fontWeight: 700, color: '#0f172a' }}>{n.title}</div>
-                        <div style={{ fontSize: '10px', color: '#94a3b8', marginTop: '2px' }}>{n.time}</div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* Profile Avatar */}
-            <img 
+            : <span className="study-date">{new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</span>}
+            <button className="study-theme-switch" aria-label="Dark mode" aria-pressed={dark}
+              title={dark ? 'Switch to light mode' : 'Switch to dark mode'} onClick={switchTheme}>
+              {dark ? <Sun size={18}/> : <Moon size={18}/>}
+            </button>
+            <img
               onClick={() => setActiveView('profile')}
               src={currentAvatar} 
               alt="User Profile" 
@@ -964,592 +689,14 @@ export default function Dashboard({ onNavigate, user, onLogout }) {
 
         {/* ================= 3. ACTIVE VIEW CONTENT ================= */}
         {activeView === 'dashboard' ? (
-          <div style={{
-            backgroundColor: '#ffffff',
-            borderRadius: '30px',
-            border: '1px solid rgba(0,0,0,0.04)',
-            boxShadow: '0 10px 30px rgba(0,0,0,0.03)',
-            padding: '24px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '18px',
-            boxSizing: 'border-box',
-            width: '100%'
-          }}>
-            {/* Subject Capsules + Date Range */}
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '14px', flexWrap: 'wrap' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', overflowX: 'auto', padding: '2px 0' }}>
-                {subjects.map((sub) => {
-                  const isActive = sub.id === selectedSubject;
-                  return (
-                    <button
-                      key={sub.id}
-                      onClick={() => {
-                        setSelectedSubject(sub.id);
-                        setActiveFolderId(null);
-                      }}
-                      style={{
-                        padding: '7px 16px',
-                        borderRadius: '9999px',
-                        border: 'none',
-                        backgroundColor: isActive ? '#18181b' : '#f5f5f1',
-                        color: isActive ? '#ffffff' : '#18181b',
-                        fontSize: '12px',
-                        fontWeight: isActive ? 800 : 700,
-                        fontFamily: 'var(--font-heading)',
-                        whiteSpace: 'nowrap',
-                        cursor: 'pointer',
-                        boxShadow: isActive ? '0 3px 10px rgba(0,0,0,0.18)' : 'none',
-                        transition: 'all 0.15s ease'
-                      }}
-                    >
-                      {sub.name}
-                    </button>
-                  );
-                })}
-
-                <button
-                  onClick={handleAddBooklet}
-                  title="Add New Booklet"
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                    padding: '7px 14px',
-                    borderRadius: '9999px',
-                    backgroundColor: '#ffffff',
-                    border: '1px dashed #14532d',
-                    color: '#14532d',
-                    fontSize: '12px',
-                    fontWeight: 800,
-                    fontFamily: 'var(--font-heading)',
-                    cursor: 'pointer',
-                    flexShrink: 0
-                  }}
-                >
-                  <Plus size={14} />
-                  <span>Add Booklet</span>
-                </button>
-              </div>
-
-              <div style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '7px 16px',
-                borderRadius: '9999px',
-                backgroundColor: '#f5f5f1',
-                fontSize: '12px',
-                fontWeight: 700,
-                color: '#18181b',
-                fontFamily: 'var(--font-heading)'
-              }}>
-                <CalendarIcon size={14} color="#18181b" />
-                <span>1 Sep 2026 - 31 Oct 2026</span>
-              </div>
-            </div>
-
-            {/* Top 4 Stat Blocks */}
-            <section style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px' }}>
-              <div style={{
-                background: 'linear-gradient(135deg, #14532d 0%, #0d381e 60%, #051f11 100%)',
-                color: '#ffffff',
-                padding: '18px 20px',
-                borderRadius: '24px',
-                boxShadow: '0 10px 24px -4px rgba(20, 83, 45, 0.28)',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                minHeight: '140px'
-              }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                  <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--emerald-100)' }}>Daily PYQ Solved</span>
-                  <div style={{ width: '28px', height: '28px', borderRadius: '50%', backgroundColor: 'rgba(255,255,255,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <ArrowUpRight size={15} color="#ffffff" />
-                  </div>
-                </div>
-                <div>
-                  <div className="num-bold" style={{ fontSize: '36px', lineHeight: 1, marginBottom: '6px' }}>24</div>
-                  <span style={{ fontSize: '10.5px', fontWeight: 700, backgroundColor: 'rgba(22, 163, 74, 0.45)', color: '#ffffff', padding: '3px 8px', borderRadius: '6px', display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
-                    <ArrowUp size={11} /> <b className="num-bold">5</b> Increased from yesterday
-                  </span>
-                </div>
-              </div>
-
-              <div style={{ 
-                backgroundColor: '#ffffff', 
-                border: '1px solid #ebece6',
-                padding: '18px 20px', 
-                borderRadius: '24px', 
-                boxShadow: '0 2px 10px rgba(0,0,0,0.02)', 
-                display: 'flex', 
-                flexDirection: 'column', 
-                justifyContent: 'space-between', 
-                minHeight: '140px' 
-              }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                  <span style={{ fontSize: '12px', fontWeight: 600, color: '#71717a' }}>Solved PYQ</span>
-                  <div style={{ width: '28px', height: '28px', borderRadius: '50%', backgroundColor: '#f5f5f1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <ArrowUpRight size={15} color="#18181b" />
-                  </div>
-                </div>
-                <div>
-                  <div className="num-bold" style={{ fontSize: '36px', lineHeight: 1, marginBottom: '6px', color: '#18181b' }}>10</div>
-                  <span style={{ fontSize: '10.5px', fontWeight: 700, backgroundColor: '#eef9f2', color: '#15803d', padding: '3px 8px', borderRadius: '6px', display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
-                    <ArrowUp size={11} /> <b className="num-bold">6</b> Increased from last month
-                  </span>
-                </div>
-              </div>
-
-              <div 
-                onClick={() => setActiveView('notes')}
-                title="Click to open Keep Notes studio"
-                style={{ 
-                  backgroundColor: '#ffffff', 
-                  border: '1px solid #ebece6',
-                  padding: '18px 20px', 
-                  borderRadius: '24px', 
-                  boxShadow: '0 2px 10px rgba(0,0,0,0.02)', 
-                  display: 'flex', 
-                  flexDirection: 'column', 
-                  justifyContent: 'space-between', 
-                  minHeight: '140px', 
-                  cursor: 'pointer',
-                  transition: 'transform 0.15s ease'
-                }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                  <span style={{ fontSize: '12px', fontWeight: 700, color: '#14532d' }}>Notes (Open Studio)</span>
-                  <div style={{ width: '28px', height: '28px', borderRadius: '50%', backgroundColor: '#eef9f2', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <ArrowUpRight size={15} color="#14532d" />
-                  </div>
-                </div>
-                <div>
-                  <div className="num-bold" style={{ fontSize: '36px', lineHeight: 1, marginBottom: '6px', color: '#18181b' }}>{notes.length}</div>
-                  <span style={{ fontSize: '10.5px', fontWeight: 700, backgroundColor: '#fef6e7', color: '#b45309', padding: '3px 8px', borderRadius: '6px', display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
-                    <ArrowUp size={11} /> <b className="num-bold">2</b> Increased from last month
-                  </span>
-                </div>
-              </div>
-
-              <div 
-                onClick={() => setActiveView('socratic')}
-                title="Click to explore Socratic AI Engine"
-                style={{ 
-                  backgroundColor: '#ffffff', 
-                  border: '1px solid #ebece6',
-                  padding: '18px 20px', 
-                  borderRadius: '24px', 
-                  boxShadow: '0 2px 10px rgba(0,0,0,0.02)', 
-                  display: 'flex', 
-                  flexDirection: 'column', 
-                  justifyContent: 'space-between', 
-                  minHeight: '140px', 
-                  cursor: 'pointer',
-                  transition: 'transform 0.15s ease'
-                }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                  <span style={{ fontSize: '12px', fontWeight: 700, color: '#14532d' }}>Socratic AI Engine</span>
-                  <div style={{ width: '28px', height: '28px', borderRadius: '50%', backgroundColor: '#eef9f2', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <ArrowUpRight size={15} color="#14532d" />
-                  </div>
-                </div>
-                <div>
-                  <div className="num-bold" style={{ fontSize: '36px', lineHeight: 1, marginBottom: '6px', color: '#18181b' }}>PRO</div>
-                  <span style={{ fontSize: '10.5px', fontWeight: 700, backgroundColor: '#fef3c7', color: '#b45309', padding: '3px 8px', borderRadius: '6px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                    Feature will be added soon
-                  </span>
-                </div>
-              </div>
-            </section>
-
-            {/* Analytics & Progress Grid */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 280px', gap: '16px', alignItems: 'start', width: '100%' }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', minWidth: 0, width: '100%' }}>
-                <div style={{ display: 'grid', gridTemplateColumns: '1.85fr 1fr', gap: '16px' }}>
-                  <div style={{ 
-                    backgroundColor: '#ffffff', 
-                    border: '1px solid #ebece6',
-                    borderRadius: '24px', 
-                    padding: '20px 22px', 
-                    display: 'flex', 
-                    flexDirection: 'column', 
-                    justifyContent: 'space-between', 
-                    boxShadow: '0 2px 10px rgba(0,0,0,0.02)',
-                    minHeight: '245px'
-                  }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                      <div>
-                        <h3 style={{ fontSize: '15px', fontWeight: 800, fontFamily: 'var(--font-heading)', color: '#18181b', margin: 0 }}>Engagement Analytics</h3>
-                        <p style={{ fontSize: '11px', color: '#71717a', margin: '2px 0 0 0' }}>Weekly activity & problem solving pace</p>
-                      </div>
-                      <span className="num-bold" style={{ fontSize: '10.5px', backgroundColor: '#eef9f2', color: '#14532d', padding: '3px 8px', borderRadius: '9999px' }}>
-                        74% Avg
-                      </span>
-                    </div>
-
-                    <div style={{ height: '155px', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '12px', paddingTop: '8px' }}>
-                      <div style={{ flex: 1, height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', alignItems: 'center', gap: '6px' }}>
-                        <div className="striped-pattern" style={{ width: '100%', maxWidth: '42px', height: '62%', borderRadius: '9999px', border: '1px solid #cbd5e1' }} />
-                        <span style={{ fontSize: '11px', fontWeight: 700, color: '#71717a' }}>S</span>
-                      </div>
-                      <div style={{ flex: 1, height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', alignItems: 'center', gap: '6px' }}>
-                        <div style={{ width: '100%', maxWidth: '42px', height: '84%', borderRadius: '9999px', backgroundColor: 'var(--emerald-700)' }} />
-                        <span style={{ fontSize: '11px', fontWeight: 700, color: '#71717a' }}>M</span>
-                      </div>
-                      <div style={{ flex: 1, height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', alignItems: 'center', gap: '6px', position: 'relative' }}>
-                        <span className="num-bold" style={{ position: 'absolute', top: '-10px', fontSize: '9px', backgroundColor: '#18181b', color: '#ffffff', padding: '1px 5px', borderRadius: '5px' }}>74%</span>
-                        <div style={{ width: '100%', maxWidth: '42px', height: '72%', borderRadius: '9999px', backgroundColor: 'var(--emerald-400)' }} />
-                        <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--emerald-700)' }}>T</span>
-                      </div>
-                      <div style={{ flex: 1, height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', alignItems: 'center', gap: '6px' }}>
-                        <div style={{ width: '100%', maxWidth: '42px', height: '98%', borderRadius: '9999px', backgroundColor: 'var(--emerald-900)' }} />
-                        <span style={{ fontSize: '11px', fontWeight: 700, color: '#71717a' }}>W</span>
-                      </div>
-                      <div style={{ flex: 1, height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', alignItems: 'center', gap: '6px' }}>
-                        <div className="striped-pattern" style={{ width: '100%', maxWidth: '42px', height: '54%', borderRadius: '9999px', border: '1px solid #cbd5e1' }} />
-                        <span style={{ fontSize: '11px', fontWeight: 700, color: '#71717a' }}>T</span>
-                      </div>
-                      <div style={{ flex: 1, height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', alignItems: 'center', gap: '6px' }}>
-                        <div className="striped-pattern" style={{ width: '100%', maxWidth: '42px', height: '65%', borderRadius: '9999px', border: '1px solid #cbd5e1' }} />
-                        <span style={{ fontSize: '11px', fontWeight: 700, color: '#71717a' }}>F</span>
-                      </div>
-                      <div style={{ flex: 1, height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', alignItems: 'center', gap: '6px' }}>
-                        <div className="striped-pattern" style={{ width: '100%', maxWidth: '42px', height: '78%', borderRadius: '9999px', border: '1px solid #cbd5e1' }} />
-                        <span style={{ fontSize: '11px', fontWeight: 700, color: '#71717a' }}>S</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div style={{ 
-                    backgroundColor: '#ffffff', 
-                    border: '1px solid #ebece6',
-                    borderRadius: '24px', 
-                    padding: '20px', 
-                    display: 'flex', 
-                    flexDirection: 'column', 
-                    justifyContent: 'space-between', 
-                    boxShadow: '0 2px 10px rgba(0,0,0,0.02)',
-                    minHeight: '245px'
-                  }}>
-                    <div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                        <h3 style={{ fontSize: '14.5px', fontWeight: 800, fontFamily: 'var(--font-heading)', color: '#18181b', margin: 0 }}>Reminders</h3>
-                        <CalendarIcon size={16} color="#71717a" />
-                      </div>
-                      <div>
-                        <h4 style={{ fontSize: '14.5px', fontWeight: 800, fontFamily: 'var(--font-heading)', color: '#18181b', lineHeight: 1.3, margin: '0 0 4px 0' }}>
-                          NCERT Live Doubt Clearing Session
-                        </h4>
-                        <p style={{ fontSize: '11px', color: '#52525b', margin: 0 }}>
-                          Time : <b className="num-bold">02.00</b> pm - <b className="num-bold">04.00</b> pm
-                        </p>
-                      </div>
-                    </div>
-                    <button 
-                      onClick={() => setActiveView('player')}
-                      style={{
-                        ...texturedButtonStyle,
-                        width: '100%',
-                        padding: '10px',
-                        borderRadius: '14px',
-                        fontWeight: 700,
-                        fontSize: '11.5px',
-                        fontFamily: 'var(--font-heading)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        gap: '6px'
-                      }}
-                    >
-                      <Video size={15} />
-                      <span>Start Session</span>
-                    </button>
-                  </div>
-                </div>
-
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.25fr', gap: '16px' }}>
-                  <div style={{ 
-                    backgroundColor: '#ffffff', 
-                    border: '1px solid #ebece6',
-                    borderRadius: '24px', 
-                    padding: '20px', 
-                    display: 'flex', 
-                    flexDirection: 'column', 
-                    justifyContent: 'space-between', 
-                    boxShadow: '0 2px 10px rgba(0,0,0,0.02)', 
-                    minHeight: '265px'
-                  }}>
-                    <div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                          <CalendarIcon size={15} color="#15803d" />
-                          <h3 style={{ fontSize: '14px', fontWeight: 800, fontFamily: 'var(--font-heading)', color: '#18181b', margin: 0 }}>
-                            October 2026
-                          </h3>
-                        </div>
-                        <div style={{ display: 'flex', gap: '4px' }}>
-                          <button style={{ width: '24px', height: '24px', borderRadius: '7px', border: 'none', background: '#f5f5f1', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
-                            <ChevronLeft size={12} color="#18181b" />
-                          </button>
-                          <button style={{ width: '24px', height: '24px', borderRadius: '7px', border: 'none', background: '#f5f5f1', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
-                            <ChevronRight size={12} color="#18181b" />
-                          </button>
-                        </div>
-                      </div>
-
-                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', textAlign: 'center', fontSize: '10.5px', fontWeight: 700, color: '#71717a', marginBottom: '6px' }}>
-                        <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
-                      </div>
-
-                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '4px', textAlign: 'center' }}>
-                        <span /><span /><span /><span />
-                        {daysInMonth.map((day) => {
-                          const isSelected = day === selectedDate;
-                          const hasEvent = [17, 28, 30].includes(day);
-
-                          return (
-                            <button
-                              key={day}
-                              onClick={() => setSelectedDate(day)}
-                              style={{
-                                padding: '5px 0',
-                                borderRadius: '7px',
-                                border: 'none',
-                                backgroundColor: isSelected ? 'var(--emerald-800)' : hasEvent ? '#eef9f2' : 'transparent',
-                                color: isSelected ? '#ffffff' : hasEvent ? '#15803d' : '#18181b',
-                                fontWeight: isSelected || hasEvent ? 800 : 600,
-                                fontSize: '11px',
-                                fontFamily: 'var(--font-heading)',
-                                cursor: 'pointer',
-                                position: 'relative'
-                              }}
-                            >
-                              {day}
-                              {hasEvent && !isSelected && (
-                                <span style={{ position: 'absolute', bottom: '2px', left: '50%', transform: 'translateX(-50%)', width: '3px', height: '3px', borderRadius: '50%', backgroundColor: '#15803d' }} />
-                              )}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    <div style={{ marginTop: '10px', padding: '8px 12px', borderRadius: '14px', backgroundColor: '#f5f5f1', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <div>
-                        <h5 style={{ fontSize: '11.5px', fontWeight: 800, color: '#18181b', margin: 0 }}>
-                          {selectedDate === 28 ? 'Physics Optics Review' : selectedDate === 30 ? 'Organic Mechanism Drill' : 'Derivation Practice'}
-                        </h5>
-                        <span style={{ fontSize: '10px', color: '#71717a' }}>10:00 AM • Aspirant Track</span>
-                      </div>
-                      <span style={{ fontSize: '9.5px', fontWeight: 800, backgroundColor: '#eef9f2', color: '#15803d', padding: '2px 7px', borderRadius: '9999px' }}>
-                        Oct {selectedDate}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div style={{ 
-                    backgroundColor: '#ffffff', 
-                    border: '1px solid #ebece6',
-                    borderRadius: '24px', 
-                    padding: '20px', 
-                    display: 'flex', 
-                    flexDirection: 'column', 
-                    alignItems: 'center', 
-                    justifyContent: 'space-between', 
-                    textAlign: 'center', 
-                    boxShadow: '0 2px 10px rgba(0,0,0,0.02)', 
-                    minHeight: '265px'
-                  }}>
-                    <div style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <h3 style={{ fontSize: '14.5px', fontWeight: 800, fontFamily: 'var(--font-heading)', color: '#18181b', margin: 0 }}>Pacing Progress</h3>
-                    </div>
-
-                    <div style={{ position: 'relative', width: '210px', height: '115px', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
-                      <svg viewBox="0 0 200 115" style={{ width: '100%', height: '100%' }}>
-                        <defs>
-                          <pattern id="gaugeHatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
-                            <line x1="0" y1="0" x2="0" y2="6" stroke="#a1a1aa" strokeWidth="2.5" />
-                          </pattern>
-                        </defs>
-
-                        <path 
-                          d="M 22 105 A 78 78 0 0 1 125 28" 
-                          fill="none" 
-                          stroke="#14532d" 
-                          strokeWidth="24" 
-                          strokeLinecap="round" 
-                        />
-
-                        <path 
-                          d="M 132 32 A 78 78 0 0 1 168 62" 
-                          fill="none" 
-                          stroke="#15803d" 
-                          strokeWidth="24" 
-                          strokeLinecap="round" 
-                        />
-
-                        <path 
-                          d="M 174 72 A 78 78 0 0 1 178 105" 
-                          fill="none" 
-                          stroke="url(#gaugeHatch)" 
-                          strokeWidth="24" 
-                          strokeLinecap="round" 
-                        />
-                      </svg>
-
-                      <div style={{ position: 'absolute', bottom: '2px', textAlign: 'center' }}>
-                        <span className="num-bold" style={{ fontSize: '30px', color: '#18181b', display: 'block', lineHeight: 1 }}>41%</span>
-                        <span style={{ fontSize: '9px', fontWeight: 700, color: '#71717a', textTransform: 'capitalize' }}>Project Ended</span>
-                      </div>
-                    </div>
-
-                    <div style={{ display: 'flex', gap: '12px', fontSize: '10.5px', color: '#52525b', fontWeight: 600 }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                        <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#14532d' }}></span>
-                        <span>Completed</span>
-                      </div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                        <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#15803d' }}></span>
-                        <span>In Progress</span>
-                      </div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                        <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#a1a1aa' }}></span>
-                        <span>Pending</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right Column: Assignments & Tracker (Differentiated Data) */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '280px', flexShrink: 0 }}>
-                <div style={{ 
-                  backgroundColor: '#ffffff', 
-                  border: '1px solid #ebece6',
-                  borderRadius: '24px', 
-                  padding: '18px 16px', 
-                  boxShadow: '0 2px 10px rgba(0,0,0,0.02)', 
-                  display: 'flex', 
-                  flexDirection: 'column', 
-                  justifyContent: 'space-between', 
-                  width: '100%', 
-                  boxSizing: 'border-box' 
-                }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', width: '100%' }}>
-                    <h3 style={{ fontSize: '15px', fontWeight: 800, fontFamily: 'var(--font-heading)', color: '#18181b', margin: 0 }}>Assignments</h3>
-                    <button style={{ 
-                      padding: '3px 9px', 
-                      borderRadius: '9px', 
-                      backgroundColor: '#eef9f2', 
-                      border: 'none', 
-                      fontSize: '10.5px', 
-                      fontWeight: 800, 
-                      color: '#14532d', 
-                      cursor: 'pointer'
-                    }}>
-                      Active
-                    </button>
-                  </div>
-
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', width: '100%' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', width: '100%' }}>
-                      <div style={{ width: '36px', height: '36px', borderRadius: '12px', backgroundColor: '#e0e7ff', color: '#4f46e5', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                        <BookMarked size={17} />
-                      </div>
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <h4 style={{ fontSize: '12px', fontWeight: 700, fontFamily: 'var(--font-heading)', color: '#18181b', margin: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                          Ray & Wave Optics PYQ
-                        </h4>
-                        <p style={{ fontSize: '10.5px', color: '#71717a', margin: '1px 0 0 0' }}>Due date: Oct 30, 2026</p>
-                      </div>
-                    </div>
-
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', width: '100%' }}>
-                      <div style={{ width: '36px', height: '36px', borderRadius: '12px', backgroundColor: '#ccfbf1', color: '#0d9488', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                        <Dna size={17} />
-                      </div>
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <h4 style={{ fontSize: '12px', fontWeight: 700, fontFamily: 'var(--font-heading)', color: '#18181b', margin: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                          Biomolecules & DNA Revision
-                        </h4>
-                        <p style={{ fontSize: '10.5px', color: '#71717a', margin: '1px 0 0 0' }}>Due date: Nov 02, 2026</p>
-                      </div>
-                    </div>
-
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', width: '100%' }}>
-                      <div style={{ width: '36px', height: '36px', borderRadius: '12px', backgroundColor: '#eef9f2', color: '#15803d', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                        <Binary size={17} />
-                      </div>
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <h4 style={{ fontSize: '12px', fontWeight: 700, fontFamily: 'var(--font-heading)', color: '#18181b', margin: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                          Definite Integrals Set 4
-                        </h4>
-                        <p style={{ fontSize: '10.5px', color: '#71717a', margin: '1px 0 0 0' }}>Due date: Nov 05, 2026</p>
-                      </div>
-                    </div>
-
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', width: '100%' }}>
-                      <div style={{ width: '36px', height: '36px', borderRadius: '12px', backgroundColor: '#fef6e7', color: '#b45309', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                        <Zap size={17} />
-                      </div>
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <h4 style={{ fontSize: '12px', fontWeight: 700, fontFamily: 'var(--font-heading)', color: '#18181b', margin: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                          Organic Conversions Drill
-                        </h4>
-                        <p style={{ fontSize: '10.5px', color: '#71717a', margin: '1px 0 0 0' }}>Due date: Nov 08, 2026</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div style={{
-                  borderRadius: '24px',
-                  color: '#ffffff',
-                  padding: '20px 22px',
-                  backgroundColor: '#041208',
-                  backgroundImage: `url('${baseUrl}green002.jpg'), url('${baseUrl}green002.png')`,
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  minHeight: '220px',
-                  width: '100%',
-                  boxSizing: 'border-box',
-                  boxShadow: '0 8px 24px rgba(0,0,0,0.18)'
-                }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span style={{ fontSize: '10.5px', fontWeight: 800, fontFamily: 'var(--font-heading)', textTransform: 'uppercase', letterSpacing: '0.8px', color: '#ffffff', textShadow: '0 1px 3px rgba(0,0,0,0.7)' }}>TIME TRACKER</span>
-                    <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#4ade80', boxShadow: '0 0 8px #4ade80' }}></span>
-                  </div>
-
-                  <div style={{ textAlign: 'center', margin: '10px 0' }}>
-                    <div className="num-bold" style={{ fontSize: '38px', fontFamily: 'var(--font-mono)', letterSpacing: '-0.5px', color: '#ffffff', textShadow: '0 2px 6px rgba(0,0,0,0.8)' }}>
-                      {formatTimer(trackerSeconds)}
-                    </div>
-                    <p style={{ fontSize: '10.5px', color: '#dcfce7', margin: '3px 0 0 0', textShadow: '0 1px 3px rgba(0,0,0,0.7)' }}>Topic: Optics & Derivations</p>
-                  </div>
-
-                  <div style={{ display: 'flex', justifyContent: 'center', gap: '10px' }}>
-                    <button 
-                      onClick={() => setIsTrackerRunning(!isTrackerRunning)} 
-                      style={{ width: '42px', height: '42px', borderRadius: '50%', backgroundColor: '#ffffff', color: '#092211', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', boxShadow: '0 3px 10px rgba(0,0,0,0.3)' }}
-                    >
-                      {isTrackerRunning ? <Pause size={17} /> : <Play size={17} />}
-                    </button>
-                    <button 
-                      onClick={() => { setTrackerSeconds(0); setIsTrackerRunning(false); }} 
-                      style={{ width: '42px', height: '42px', borderRadius: '50%', backgroundColor: '#dc2626', color: '#ffffff', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', boxShadow: '0 3px 10px rgba(220, 38, 38, 0.4)' }}
-                    >
-                      <Square size={15} />
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <StudyOverview bookmark={bookmark} continueReading={() => { setResume(bookmark); setActiveView('ncert'); }} key={user?.uid || 'guest'} uid={user?.uid}
+            accountName={(cloudProfile?.uid === user?.uid && cloudProfile?.name) || user?.displayName}
+            notes={notes} open={view => {
+            setActiveFolderId(null);
+            setSelectedSubject('all');
+            setSearchQuery('');
+            setActiveView(view);
+          }} />
         ) : activeView === 'notes' ? (
           /* ================= SINGLE NATIVE NOTES VIEW ================= */
           <div style={{
@@ -1612,7 +759,7 @@ export default function Dashboard({ onNavigate, user, onLogout }) {
                 <div style={{
                   padding: '22px',
                   borderRadius: '24px',
-                  backgroundColor: COLOR_PRESETS.find(c => c.id === currentFolder.color)?.bg || '#fefce8',
+                  backgroundColor: `var(--night-panel, ${COLOR_PRESETS.find(c => c.id === currentFolder.color)?.bg || '#fefce8'})`,
                   border: `1px solid ${COLOR_PRESETS.find(c => c.id === currentFolder.color)?.border || '#fef08a'}`,
                   display: 'flex',
                   justifyContent: 'space-between',
@@ -1677,6 +824,10 @@ export default function Dashboard({ onNavigate, user, onLogout }) {
                   <h3 style={{ fontSize: '17px', fontWeight: 900, fontFamily: 'var(--font-heading)', color: '#18181b', margin: 0 }}>
                     {selectedSubject === 'all' ? 'All Subject Folders' : `${activeSubjectName} Folders`}
                   </h3>
+                  <select aria-label="Filter notes by subject" value={selectedSubject} onChange={e => setSelectedSubject(e.target.value)}>
+                    {subjects.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
+                  </select>
+                  <button className="study-add" onClick={handleAddBooklet}>+ Add booklet</button>
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '14px' }}>
@@ -1688,7 +839,7 @@ export default function Dashboard({ onNavigate, user, onLogout }) {
                         key={folder.id}
                         onClick={() => setActiveFolderId(folder.id)}
                         style={{
-                          backgroundColor: colorConfig.bg,
+                          backgroundColor: `var(--night-panel, ${colorConfig.bg})`,
                           border: `1px solid ${colorConfig.border}`,
                           borderRadius: '20px',
                           padding: '18px',
@@ -1748,7 +899,7 @@ export default function Dashboard({ onNavigate, user, onLogout }) {
                       color: '#18181b'
                     }}
                   >
-                    <div style={{ width: '36px', height: '36px', borderRadius: '12px', backgroundColor: '#f4f4f5', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <div style={{ width: '36px', height: '36px', borderRadius: '12px', backgroundColor: 'var(--night-raised, #f4f4f5)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                       <FolderPlus size={18} />
                     </div>
                     <span style={{ fontSize: '12px', fontWeight: 800, fontFamily: 'var(--font-heading)' }}>New folder</span>
@@ -1794,7 +945,7 @@ export default function Dashboard({ onNavigate, user, onLogout }) {
                       key={note.id}
                       onClick={() => openEditNote(note)}
                       style={{
-                        backgroundColor: colorConfig.bg,
+                        backgroundColor: `var(--night-panel, ${colorConfig.bg})`,
                         border: `1px solid ${colorConfig.border}`,
                         borderRadius: '22px',
                         padding: '18px',
@@ -1822,7 +973,7 @@ export default function Dashboard({ onNavigate, user, onLogout }) {
                         </h4>
 
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginBottom: '8px' }}>
-                          <span style={{ fontSize: '9.5px', fontWeight: 800, backgroundColor: '#ffffff', color: colorConfig.text, padding: '2px 7px', borderRadius: '9999px' }}>
+                          <span style={{ fontSize: '9.5px', fontWeight: 800, backgroundColor: '#ffffff', color: `var(--night-text, ${colorConfig.text})`, padding: '2px 7px', borderRadius: '9999px' }}>
                             {note.subject}
                           </span>
                           {note.chapter && (
@@ -1872,7 +1023,7 @@ export default function Dashboard({ onNavigate, user, onLogout }) {
                     color: '#18181b'
                   }}
                 >
-                  <div style={{ width: '36px', height: '36px', borderRadius: '12px', backgroundColor: '#f4f4f5', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: '36px', height: '36px', borderRadius: '12px', backgroundColor: 'var(--night-raised, #f4f4f5)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <Plus size={18} />
                   </div>
                   <span style={{ fontSize: '12.5px', fontWeight: 800, fontFamily: 'var(--font-heading)' }}>Add note</span>
@@ -1880,6 +1031,32 @@ export default function Dashboard({ onNavigate, user, onLogout }) {
               </div>
             </div>
           </div>
+        ) : activeView === 'ncert' ? (
+          <React.Suspense fallback={<p role="status">Opening library...</p>}><NcertHub watch={item => { setLecture(item); setActiveView('player'); }} practice={practice} resume={resume} readingKey={readingKey}/></React.Suspense>
+        ) : activeView === 'quiz' ? (
+          <React.Suspense fallback={<p role="status">Loading quiz...</p>}>
+            <Quiz practiceConfig={practiceConfig} key={user?.uid || 'guest'} uid={user?.uid} />
+          </React.Suspense>
+        ) : activeView === 'player' ? (
+          <React.Suspense fallback={<p role="status">Loading videos…</p>}>
+            <HindiVideoLibrary initialLecture={lecture} onSaveNote={(lecture, content) => {
+              const now = new Date();
+              const folder = folders.find(item => item.subject === lecture.subject);
+              const note = {
+                id: crypto.randomUUID(),
+                folderId: folder?.id || null,
+                title: `Lecture Notes: ${lecture.title}`,
+                subject: lecture.subject,
+                chapter: lecture.chapter,
+                content,
+                color: 'mint',
+                font: 'var(--font-body)',
+                date: now.toLocaleDateString('en-GB'),
+                time: now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+              };
+              setNotes(previous => [note, ...previous]);
+            }} />
+          </React.Suspense>
         ) : (
           /* ================= COMING SOON SCREENS FOR THE 3 FEATURES ================= */
           <div style={{
@@ -1889,58 +1066,6 @@ export default function Dashboard({ onNavigate, user, onLogout }) {
             width: '100%',
             boxSizing: 'border-box'
           }}>
-            {/* 1. Live Quiz Coming Soon Screen */}
-            {activeView === 'quiz' && (
-              <div style={{
-                textAlign: 'center',
-                padding: '60px 20px',
-                maxWidth: '600px',
-                margin: '0 auto',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                gap: '16px'
-              }}>
-                <div style={{
-                  width: '64px',
-                  height: '64px',
-                  borderRadius: '20px',
-                  backgroundColor: '#fef3c7',
-                  color: '#b45309',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center'
-                }}>
-                  <HelpCircle size={32} />
-                </div>
-                <span style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.08em', color: '#b45309', backgroundColor: '#fef3c7', padding: '4px 12px', borderRadius: '20px', textTransform: 'uppercase' }}>
-                  Feature In Active Development
-                </span>
-                <h2 style={{ fontSize: '24px', fontWeight: 900, color: '#0f172a', margin: 0 }}>
-                  Adaptive Live Quiz & Error Remediation Lab
-                </h2>
-                <p style={{ fontSize: '13px', color: '#64748b', lineHeight: 1.6, margin: 0 }}>
-                  Competitive timed PYQ sprints with automatic trap detection, negative marking telemetry, and retest flash-drills. This feature will be added soon.
-                </p>
-                <button
-                  onClick={() => setActiveView('dashboard')}
-                  style={{
-                    marginTop: '8px',
-                    padding: '10px 22px',
-                    borderRadius: '14px',
-                    backgroundColor: '#0f172a',
-                    color: '#ffffff',
-                    border: 'none',
-                    fontWeight: 700,
-                    fontSize: '12px',
-                    cursor: 'pointer'
-                  }}
-                >
-                  Back to Dashboard
-                </button>
-              </div>
-            )}
-
             {/* 2. Socratic AI Coming Soon Screen */}
             {activeView === 'socratic' && (
               <div style={{
@@ -1968,10 +1093,10 @@ export default function Dashboard({ onNavigate, user, onLogout }) {
                 <span style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.08em', color: '#b45309', backgroundColor: '#fef3c7', padding: '4px 12px', borderRadius: '20px', textTransform: 'uppercase' }}>
                   Feature In Active Development
                 </span>
-                <h2 style={{ fontSize: '24px', fontWeight: 900, color: '#0f172a', margin: 0 }}>
+                <h2 style={{ fontSize: '24px', fontWeight: 900, color: 'var(--night-text, #0f172a)', margin: 0 }}>
                   Socratic AI Hint Engine
                 </h2>
-                <p style={{ fontSize: '13px', color: '#64748b', lineHeight: 1.6, margin: 0 }}>
+                <p style={{ fontSize: '13px', color: 'var(--night-muted, #64748b)', lineHeight: 1.6, margin: 0 }}>
                   Our real-time Socratic hint generator guides aspirants step-by-step through complex numerical roadblocks without immediately revealing answers. This feature will be added soon.
                 </p>
                 <button
@@ -1993,57 +1118,6 @@ export default function Dashboard({ onNavigate, user, onLogout }) {
               </div>
             )}
 
-            {/* 3. Video Tunneling Coming Soon Screen */}
-            {activeView === 'player' && (
-              <div style={{
-                textAlign: 'center',
-                padding: '60px 20px',
-                maxWidth: '600px',
-                margin: '0 auto',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                gap: '16px'
-              }}>
-                <div style={{
-                  width: '64px',
-                  height: '64px',
-                  borderRadius: '20px',
-                  backgroundColor: '#eff6ff',
-                  color: '#2563eb',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center'
-                }}>
-                  <PlaySquare size={32} />
-                </div>
-                <span style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.08em', color: '#1e40af', backgroundColor: '#dbeafe', padding: '4px 12px', borderRadius: '20px', textTransform: 'uppercase' }}>
-                  Feature In Active Development
-                </span>
-                <h2 style={{ fontSize: '24px', fontWeight: 900, color: '#0f172a', margin: 0 }}>
-                  Video Tunneling & Ad-Free Lecture Engine
-                </h2>
-                <p style={{ fontSize: '13px', color: '#64748b', lineHeight: 1.6, margin: 0 }}>
-                  Zero-distraction high-speed lecture playback with synced chapter timestamps and derivation note-taking. This feature will be added soon.
-                </p>
-                <button
-                  onClick={() => setActiveView('dashboard')}
-                  style={{
-                    marginTop: '8px',
-                    padding: '10px 22px',
-                    borderRadius: '14px',
-                    backgroundColor: '#0f172a',
-                    color: '#ffffff',
-                    border: 'none',
-                    fontWeight: 700,
-                    fontSize: '12px',
-                    cursor: 'pointer'
-                  }}
-                >
-                  Back to Dashboard
-                </button>
-              </div>
-            )}
           </div>
         )}
 
@@ -2062,7 +1136,7 @@ export default function Dashboard({ onNavigate, user, onLogout }) {
           justifyContent: 'center',
           padding: '20px'
         }}>
-          <div style={{
+          <div className="study-editor" style={{
             width: '100%',
             maxWidth: '620px',
             backgroundColor: '#ffffff',
@@ -2188,12 +1262,13 @@ export default function Dashboard({ onNavigate, user, onLogout }) {
                     <button
                       type="button"
                       key={f.value}
+                      aria-pressed={noteFont === f.value}
                       onClick={() => setNoteFont(f.value)}
                       style={{
                         padding: '7px 10px',
                         borderRadius: '10px',
                         border: noteFont === f.value ? '2px solid var(--emerald-800)' : '1px solid #e4e4e7',
-                        backgroundColor: noteFont === f.value ? '#eef9f2' : '#ffffff',
+                        backgroundColor: noteFont === f.value ? 'var(--editor-selected, #eef9f2)' : '#ffffff',
                         color: noteFont === f.value ? '#14532d' : '#18181b',
                         fontSize: '11px',
                         fontWeight: 700,
@@ -2244,19 +1319,19 @@ export default function Dashboard({ onNavigate, user, onLogout }) {
                   </label>
 
                   <div style={{ display: 'flex', gap: '4px' }}>
-                    <button type="button" title="Bold" onClick={() => insertFormatting('**', '**')} style={{ padding: '4px 8px', borderRadius: '6px', border: '1px solid #e4e4e7', background: '#f4f4f5', cursor: 'pointer' }}>
+                    <button type="button" title="Bold" onClick={() => insertFormatting('**', '**')} style={{ padding: '4px 8px', borderRadius: '6px', border: '1px solid #e4e4e7', background: 'var(--night-raised, #f4f4f5)', cursor: 'pointer' }}>
                       <Bold size={13} />
                     </button>
-                    <button type="button" title="Italic" onClick={() => insertFormatting('*', '*')} style={{ padding: '4px 8px', borderRadius: '6px', border: '1px solid #e4e4e7', background: '#f4f4f5', cursor: 'pointer' }}>
+                    <button type="button" title="Italic" onClick={() => insertFormatting('*', '*')} style={{ padding: '4px 8px', borderRadius: '6px', border: '1px solid #e4e4e7', background: 'var(--night-raised, #f4f4f5)', cursor: 'pointer' }}>
                       <Italic size={13} />
                     </button>
-                    <button type="button" title="Heading" onClick={() => insertFormatting('## ')} style={{ padding: '4px 8px', borderRadius: '6px', border: '1px solid #e4e4e7', background: '#f4f4f5', cursor: 'pointer' }}>
+                    <button type="button" title="Heading" onClick={() => insertFormatting('## ')} style={{ padding: '4px 8px', borderRadius: '6px', border: '1px solid #e4e4e7', background: 'var(--night-raised, #f4f4f5)', cursor: 'pointer' }}>
                       <Heading2 size={13} />
                     </button>
-                    <button type="button" title="Bullet List" onClick={() => insertFormatting('• ')} style={{ padding: '4px 8px', borderRadius: '6px', border: '1px solid #e4e4e7', background: '#f4f4f5', cursor: 'pointer' }}>
+                    <button type="button" title="Bullet List" onClick={() => insertFormatting('• ')} style={{ padding: '4px 8px', borderRadius: '6px', border: '1px solid #e4e4e7', background: 'var(--night-raised, #f4f4f5)', cursor: 'pointer' }}>
                       <List size={13} />
                     </button>
-                    <button type="button" title="Numbered List" onClick={() => insertFormatting('1. ')} style={{ padding: '4px 8px', borderRadius: '6px', border: '1px solid #e4e4e7', background: '#f4f4f5', cursor: 'pointer' }}>
+                    <button type="button" title="Numbered List" onClick={() => insertFormatting('1. ')} style={{ padding: '4px 8px', borderRadius: '6px', border: '1px solid #e4e4e7', background: 'var(--night-raised, #f4f4f5)', cursor: 'pointer' }}>
                       <ListOrdered size={13} />
                     </button>
                   </div>
@@ -2310,7 +1385,7 @@ export default function Dashboard({ onNavigate, user, onLogout }) {
                     style={{
                       padding: '8px 16px',
                       borderRadius: '12px',
-                      backgroundColor: '#f4f4f5',
+                      backgroundColor: 'var(--night-raised, #f4f4f5)',
                       border: 'none',
                       fontSize: '12.5px',
                       fontWeight: 700,
@@ -2354,7 +1429,7 @@ export default function Dashboard({ onNavigate, user, onLogout }) {
           justifyContent: 'center',
           padding: '20px'
         }}>
-          <div style={{
+          <div className="study-editor" style={{
             width: '100%',
             maxWidth: '440px',
             backgroundColor: '#ffffff',
@@ -2454,7 +1529,7 @@ export default function Dashboard({ onNavigate, user, onLogout }) {
                   style={{
                     padding: '8px 16px',
                     borderRadius: '12px',
-                    backgroundColor: '#f4f4f5',
+                    backgroundColor: 'var(--night-raised, #f4f4f5)',
                     border: 'none',
                     fontSize: '12.5px',
                     fontWeight: 700,

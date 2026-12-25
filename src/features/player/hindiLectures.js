@@ -1,0 +1,32 @@
+export const hindiLectures = [
+  { grade: 11, subject: 'Physics', title: 'Units and Measurements', embedId: 'bin4OCO-LSc' },
+  { grade: 11, subject: 'Physics', title: 'Laws of Motion', embedId: '7ob4PtmHZEQ' },
+  { grade: 11, subject: 'Chemistry', title: 'Structure of Atom', embedId: 'OeWopPLOy_o' },
+  { grade: 11, subject: 'Chemistry', title: 'Chemical Bonding', embedId: 'a9Bh5YDDT6w' },
+  { grade: 11, subject: 'Mathematics', title: 'Sets', embedId: 'F_7WUK7htRg' },
+  { grade: 11, subject: 'Mathematics', title: 'Trigonometric Functions', embedId: 'kcSMOgFRp6w' },
+  { grade: 11, subject: 'Biology', title: 'The Living World', embedId: 'AAih1XvW33g' },
+  { grade: 11, subject: 'Biology', title: 'Biological Classification', embedId: 'soS6dnpNSIg' },
+  { grade: 12, subject: 'Physics', title: 'Electric Charges and Fields', embedId: 'vvOxKA9dups', timestamps: [
+    { time: '03:25', seconds: 205, label: 'Electric Charges' },
+    { time: '27:00', seconds: 1620, label: 'Methods of Charging' },
+    { time: '1:21:53', seconds: 4913, label: 'Force on a Charged Particle' },
+  ] },
+  { grade: 12, subject: 'Physics', title: 'Electrostatic Potential and Capacitance', embedId: '2tG-hx2JHr8' },
+  { grade: 12, subject: 'Chemistry', title: 'Solutions', embedId: '3VVSOY_iQX8', timestamps: [
+    { time: '05:09', seconds: 309, label: 'Introduction and Types of Solutions' },
+  ] },
+  { grade: 12, subject: 'Chemistry', title: 'Electrochemistry', embedId: 'etdTd4zscso' },
+  { grade: 12, subject: 'Mathematics', title: 'Relations and Functions', embedId: '9EtqGSJ4bCM' },
+  { grade: 12, subject: 'Mathematics', title: 'Matrices', embedId: '4e4xqoYdylo' },
+  { grade: 12, subject: 'Biology', title: 'Sexual Reproduction in Flowering Plants', embedId: 'bJyyUSEH_ao' },
+  { grade: 12, subject: 'Biology', title: 'Human Reproduction', embedId: 'zZ05EByJ9ts' },
+].map(({ grade, subject, title, embedId, timestamps = [] }) => ({
+  id: embedId,
+  grade,
+  subject,
+  chapter: `Class ${grade} · ${title}`,
+  title,
+  embedId,
+  timestamps: [{ time: '00:00', seconds: 0, label: 'Start of lecture' }, ...timestamps],
+}));

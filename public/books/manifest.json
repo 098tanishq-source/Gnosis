@@ -1,98 +1,1386 @@
 [
   {
-    "id": "c11-phy",
-    "classNum": "11",
-    "subject": "Physics",
-    "title": "Physics Volume I & II",
-    "theme": "imac-teal",
-    "tabLabel": "PHYS-XI",
-    "accentColor": "#0098A6",
-    "zipFile": "/books/class-11-physics.zip",
-    "fileSize": "48.2 MB",
-    "chapters": [
-      { "num": "01", "title": "Units and Measurements", "pages": 24, "pdfPath": "https://ncert.nic.in/textbook/pdf/keph101.pdf" },
-      { "num": "02", "title": "Motion in a Straight Line", "pages": 28, "pdfPath": "https://ncert.nic.in/textbook/pdf/keph102.pdf" },
-      { "num": "03", "title": "Motion in a Plane", "pages": 34, "pdfPath": "https://ncert.nic.in/textbook/pdf/keph103.pdf" },
-      { "num": "04", "title": "Laws of Motion", "pages": 36, "pdfPath": "https://ncert.nic.in/textbook/pdf/keph104.pdf" },
-      { "num": "05", "title": "Work, Energy and Power", "pages": 30, "pdfPath": "https://ncert.nic.in/textbook/pdf/keph105.pdf" }
-    ]
-  },
-  {
-    "id": "c11-chem",
-    "classNum": "11",
+    "id": "kech1",
+    "classes": [
+      "11"
+    ],
     "subject": "Chemistry",
-    "title": "Chemistry Volume I & II",
-    "theme": "felt-blue",
-    "tabLabel": "CHEM-XI",
-    "accentColor": "#4F86F7",
-    "zipFile": "/books/class-11-chemistry.zip",
-    "fileSize": "42.6 MB",
+    "title": "Chemistry Part-I",
+    "source": "https://ncert.nic.in/textbook.php?kech1=0-6",
+    "cover": "books/covers/kech1.jpg",
     "chapters": [
-      { "num": "01", "title": "Some Basic Concepts of Chemistry", "pages": 26, "pdfPath": "https://ncert.nic.in/textbook/pdf/kech101.pdf" },
-      { "num": "02", "title": "Structure of Atom", "pages": 38, "pdfPath": "https://ncert.nic.in/textbook/pdf/kech102.pdf" },
-      { "num": "03", "title": "Classification of Elements", "pages": 28, "pdfPath": "https://ncert.nic.in/textbook/pdf/kech103.pdf" }
+      {
+        "id": "kech101",
+        "title": "Some Basic Concepts Of Chemistry",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312985619117899776151/kech101.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/kech101.pdf"
+      },
+      {
+        "id": "kech102",
+        "title": "Structure of Atom",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312985619133259776132/kech102.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/kech102.pdf"
+      },
+      {
+        "id": "kech103",
+        "title": "Classification of Elements and Periodicity in Properties",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312985619187040256152/kech103.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/kech103.pdf"
+      },
+      {
+        "id": "kech104",
+        "title": "Chemical Bonding and Molecular Structure",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312985619182837760133/kech104.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/kech104.pdf"
+      },
+      {
+        "id": "kech105",
+        "title": "Thermodynamics",
+        "source": "https://ncert.nic.in/textbook/pdf/kech105.pdf"
+      },
+      {
+        "id": "kech106",
+        "title": "Equilibrium",
+        "source": "https://ncert.nic.in/textbook/pdf/kech106.pdf"
+      }
     ]
   },
   {
-    "id": "c11-math",
-    "classNum": "11",
+    "id": "kech2",
+    "classes": [
+      "11"
+    ],
+    "subject": "Chemistry",
+    "title": "Chemistry Part II",
+    "source": "https://ncert.nic.in/textbook.php?kech2=0-3",
+    "cover": "books/covers/kech2.jpg",
+    "chapters": [
+      {
+        "id": "kech201",
+        "title": "Redox Reactions",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312985619312345088154/kech201.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/kech201.pdf"
+      },
+      {
+        "id": "kech202",
+        "title": "Organic Chemistry- Some Basic Principles And Techniques",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312985619360784384136/kech202.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/kech202.pdf"
+      },
+      {
+        "id": "kech203",
+        "title": "Hydrocarbons",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312985619512721408116/kech203.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/kech203.pdf"
+      }
+    ]
+  },
+  {
+    "id": "kemh1",
+    "classes": [
+      "11"
+    ],
     "subject": "Mathematics",
-    "title": "Mathematics Higher Secondary",
-    "theme": "gloss-red",
-    "tabLabel": "MATH-XI",
-    "accentColor": "#E5252A",
-    "zipFile": "/books/class-11-math.zip",
-    "fileSize": "39.1 MB",
+    "title": "Mathematics",
+    "source": "https://ncert.nic.in/textbook.php?kemh1=0-14",
+    "cover": "books/covers/kemh1.jpg",
     "chapters": [
-      { "num": "01", "title": "Sets & Relations", "pages": 24, "pdfPath": "https://ncert.nic.in/textbook/pdf/kemh101.pdf" },
-      { "num": "02", "title": "Trigonometric Functions", "pages": 36, "pdfPath": "https://ncert.nic.in/textbook/pdf/kemh102.pdf" },
-      { "num": "03", "title": "Complex Numbers", "pages": 22, "pdfPath": "https://ncert.nic.in/textbook/pdf/kemh103.pdf" }
+      {
+        "id": "kemh101",
+        "title": "Sets",
+        "source": "https://ncert.nic.in/textbook/pdf/kemh101.pdf",
+        "file": "books/chapters/kemh101.pdf"
+      },
+      {
+        "id": "kemh102",
+        "title": "Relations and Functions",
+        "source": "https://ncert.nic.in/textbook/pdf/kemh102.pdf",
+        "file": "books/chapters/kemh102.pdf"
+      },
+      {
+        "id": "kemh103",
+        "title": "Trigonometric Functions",
+        "source": "https://ncert.nic.in/textbook/pdf/kemh103.pdf",
+        "file": "books/chapters/kemh103.pdf"
+      },
+      {
+        "id": "kemh104",
+        "title": "Complex Numbers and Quadratic Equations",
+        "source": "https://ncert.nic.in/textbook/pdf/kemh104.pdf",
+        "file": "books/chapters/kemh104.pdf"
+      },
+      {
+        "id": "kemh105",
+        "title": "Linear Inequalities",
+        "source": "https://ncert.nic.in/textbook/pdf/kemh105.pdf"
+      },
+      {
+        "id": "kemh106",
+        "title": "Permutations and Combinations",
+        "source": "https://ncert.nic.in/textbook/pdf/kemh106.pdf"
+      },
+      {
+        "id": "kemh107",
+        "title": "Binomial Theorem",
+        "source": "https://ncert.nic.in/textbook/pdf/kemh107.pdf"
+      },
+      {
+        "id": "kemh108",
+        "title": "Sequences and Series",
+        "source": "https://ncert.nic.in/textbook/pdf/kemh108.pdf"
+      },
+      {
+        "id": "kemh109",
+        "title": "Straight Lines",
+        "source": "https://ncert.nic.in/textbook/pdf/kemh109.pdf"
+      },
+      {
+        "id": "kemh110",
+        "title": "Conic Sections",
+        "source": "https://ncert.nic.in/textbook/pdf/kemh110.pdf"
+      },
+      {
+        "id": "kemh111",
+        "title": "Introduction to Three Dimensional Geometry",
+        "source": "https://ncert.nic.in/textbook/pdf/kemh111.pdf"
+      },
+      {
+        "id": "kemh112",
+        "title": "Limits and Derivatives",
+        "source": "https://ncert.nic.in/textbook/pdf/kemh112.pdf"
+      },
+      {
+        "id": "kemh113",
+        "title": "Statistics",
+        "source": "https://ncert.nic.in/textbook/pdf/kemh113.pdf"
+      },
+      {
+        "id": "kemh114",
+        "title": "Probability",
+        "source": "https://ncert.nic.in/textbook/pdf/kemh114.pdf"
+      }
     ]
   },
   {
-    "id": "c10-sci",
-    "classNum": "10",
-    "subject": "Science",
-    "title": "Science & Foundations",
-    "theme": "black-durable",
-    "tabLabel": "SCI-X",
-    "accentColor": "#22252A",
-    "zipFile": "/books/class-10-science.zip",
-    "fileSize": "36.5 MB",
+    "id": "kebo1",
+    "classes": [
+      "11"
+    ],
+    "subject": "Biology",
+    "title": "Biology",
+    "source": "https://ncert.nic.in/textbook.php?kebo1=0-19",
+    "cover": "books/covers/kebo1.jpg",
     "chapters": [
-      { "num": "01", "title": "Chemical Reactions and Equations", "pages": 20, "pdfPath": "https://ncert.nic.in/textbook/pdf/jesc101.pdf" },
-      { "num": "02", "title": "Acids, Bases and Salts", "pages": 26, "pdfPath": "https://ncert.nic.in/textbook/pdf/jesc102.pdf" },
-      { "num": "03", "title": "Life Processes", "pages": 38, "pdfPath": "https://ncert.nic.in/textbook/pdf/jesc106.pdf" }
+      {
+        "id": "kebo101",
+        "title": "The Living World",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312985618509299712117/kebo101.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/kebo101.pdf"
+      },
+      {
+        "id": "kebo102",
+        "title": "Biological Classification",
+        "source": "https://ncert.nic.in/textbook/pdf/kebo102.pdf",
+        "file": "books/chapters/kebo102.pdf"
+      },
+      {
+        "id": "kebo103",
+        "title": "Plant Kingdom",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312985618326388736138/kebo103.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/kebo103.pdf"
+      },
+      {
+        "id": "kebo104",
+        "title": "Animal Kingdom",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312985618571001856118/kebo104.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/kebo104.pdf"
+      },
+      {
+        "id": "kebo105",
+        "title": "Morphology of Flowering Plants",
+        "source": "https://ncert.nic.in/textbook/pdf/kebo105.pdf"
+      },
+      {
+        "id": "kebo106",
+        "title": "Anatomy of Flowering Plants",
+        "source": "https://ncert.nic.in/textbook/pdf/kebo106.pdf"
+      },
+      {
+        "id": "kebo107",
+        "title": "Structural Organisation in Animals",
+        "source": "https://ncert.nic.in/textbook/pdf/kebo107.pdf"
+      },
+      {
+        "id": "kebo108",
+        "title": "Cell: The Unit of Life",
+        "source": "https://ncert.nic.in/textbook/pdf/kebo108.pdf"
+      },
+      {
+        "id": "kebo109",
+        "title": "Biomolecules",
+        "source": "https://ncert.nic.in/textbook/pdf/kebo109.pdf"
+      },
+      {
+        "id": "kebo110",
+        "title": "Cell Cycle and Cell Division",
+        "source": "https://ncert.nic.in/textbook/pdf/kebo110.pdf"
+      },
+      {
+        "id": "kebo111",
+        "title": "Photosynthesis in Higher Plants",
+        "source": "https://ncert.nic.in/textbook/pdf/kebo111.pdf"
+      },
+      {
+        "id": "kebo112",
+        "title": "Respiration in Plants",
+        "source": "https://ncert.nic.in/textbook/pdf/kebo112.pdf"
+      },
+      {
+        "id": "kebo113",
+        "title": "Plant Growth and Development",
+        "source": "https://ncert.nic.in/textbook/pdf/kebo113.pdf"
+      },
+      {
+        "id": "kebo114",
+        "title": "Breathing and Exchange of Gases",
+        "source": "https://ncert.nic.in/textbook/pdf/kebo114.pdf"
+      },
+      {
+        "id": "kebo115",
+        "title": "Body Fluids and Circulation",
+        "source": "https://ncert.nic.in/textbook/pdf/kebo115.pdf"
+      },
+      {
+        "id": "kebo116",
+        "title": "Excretory Products and Their Elimination",
+        "source": "https://ncert.nic.in/textbook/pdf/kebo116.pdf"
+      },
+      {
+        "id": "kebo117",
+        "title": "Locomotion and Movement",
+        "source": "https://ncert.nic.in/textbook/pdf/kebo117.pdf"
+      },
+      {
+        "id": "kebo118",
+        "title": "Neural Control and Coordination",
+        "source": "https://ncert.nic.in/textbook/pdf/kebo118.pdf"
+      },
+      {
+        "id": "kebo119",
+        "title": "Chemical Coordination and Integration",
+        "source": "https://ncert.nic.in/textbook/pdf/kebo119.pdf"
+      }
     ]
   },
   {
-    "id": "c10-math",
-    "classNum": "10",
+    "id": "keph1",
+    "classes": [
+      "11"
+    ],
+    "subject": "Physics",
+    "title": "Physics Part-I",
+    "source": "https://ncert.nic.in/textbook.php?keph1=0-7",
+    "cover": "books/covers/keph1.jpg",
+    "chapters": [
+      {
+        "id": "keph101",
+        "title": "Units And Measurements",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312985620234944512172/keph101.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/keph101.pdf"
+      },
+      {
+        "id": "keph102",
+        "title": "Motion in a straight line",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312985620252434432173/keph102.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/keph102.pdf"
+      },
+      {
+        "id": "keph103",
+        "title": "Motion In A Plane",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312985620271284224174/keph103.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/keph103.pdf"
+      },
+      {
+        "id": "keph104",
+        "title": "Laws Of Motion",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312985620287815680175/keph104.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/keph104.pdf"
+      },
+      {
+        "id": "keph105",
+        "title": "Work, Energy and Power",
+        "source": "https://ncert.nic.in/textbook/pdf/keph105.pdf"
+      },
+      {
+        "id": "keph106",
+        "title": "System of Particles and Rotational Motion",
+        "source": "https://ncert.nic.in/textbook/pdf/keph106.pdf"
+      },
+      {
+        "id": "keph107",
+        "title": "Gravitation",
+        "source": "https://ncert.nic.in/textbook/pdf/keph107.pdf"
+      }
+    ]
+  },
+  {
+    "id": "keph2",
+    "classes": [
+      "11"
+    ],
+    "subject": "Physics",
+    "title": "Physics Part-II",
+    "source": "https://ncert.nic.in/textbook.php?keph2=0-7",
+    "cover": "books/covers/keph2.jpg",
+    "chapters": [
+      {
+        "id": "keph201",
+        "title": "Mechanical Properties Of Solids",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312985620373987328177/keph201.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/keph201.pdf"
+      },
+      {
+        "id": "keph202",
+        "title": "Mechanical Properties Of Fluids",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312985620389650432167/keph202.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/keph202.pdf"
+      },
+      {
+        "id": "keph203",
+        "title": "Thermal Properties Of Matter",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312985620409466880121/keph203.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/keph203.pdf"
+      },
+      {
+        "id": "keph204",
+        "title": "Thermodynamics",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312985620426645504168/keph204.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/keph204.pdf"
+      },
+      {
+        "id": "keph205",
+        "title": "Kinetic Theory",
+        "source": "https://ncert.nic.in/textbook/pdf/keph205.pdf"
+      },
+      {
+        "id": "keph206",
+        "title": "Oscillations",
+        "source": "https://ncert.nic.in/textbook/pdf/keph206.pdf"
+      },
+      {
+        "id": "keph207",
+        "title": "Waves",
+        "source": "https://ncert.nic.in/textbook/pdf/keph207.pdf"
+      }
+    ]
+  },
+  {
+    "id": "kecs1",
+    "classes": [
+      "11"
+    ],
+    "subject": "Computer Science",
+    "title": "Computer Science",
+    "source": "https://ncert.nic.in/textbook.php?kecs1=0-11",
+    "cover": "books/covers/kecs1.jpg",
+    "chapters": [
+      {
+        "id": "kecs101",
+        "title": "Computer System",
+        "source": "https://ncert.nic.in/textbook/pdf/kecs101.pdf",
+        "file": "books/chapters/kecs101.pdf"
+      },
+      {
+        "id": "kecs102",
+        "title": "Encoding Schemes and Number System",
+        "source": "https://ncert.nic.in/textbook/pdf/kecs102.pdf",
+        "file": "books/chapters/kecs102.pdf"
+      },
+      {
+        "id": "kecs103",
+        "title": "Emerging Trends",
+        "source": "https://ncert.nic.in/textbook/pdf/kecs103.pdf",
+        "file": "books/chapters/kecs103.pdf"
+      },
+      {
+        "id": "kecs104",
+        "title": "Introduction to Problem Solving",
+        "source": "https://ncert.nic.in/textbook/pdf/kecs104.pdf",
+        "file": "books/chapters/kecs104.pdf"
+      },
+      {
+        "id": "kecs105",
+        "title": "Getting Started with Python",
+        "source": "https://ncert.nic.in/textbook/pdf/kecs105.pdf"
+      },
+      {
+        "id": "kecs106",
+        "title": "Flow of Control",
+        "source": "https://ncert.nic.in/textbook/pdf/kecs106.pdf"
+      },
+      {
+        "id": "kecs107",
+        "title": "Functions",
+        "source": "https://ncert.nic.in/textbook/pdf/kecs107.pdf"
+      },
+      {
+        "id": "kecs108",
+        "title": "Strings",
+        "source": "https://ncert.nic.in/textbook/pdf/kecs108.pdf"
+      },
+      {
+        "id": "kecs109",
+        "title": "Lists",
+        "source": "https://ncert.nic.in/textbook/pdf/kecs109.pdf"
+      },
+      {
+        "id": "kecs110",
+        "title": "Tuples and Dictionaries",
+        "source": "https://ncert.nic.in/textbook/pdf/kecs110.pdf"
+      },
+      {
+        "id": "kecs111",
+        "title": "Societal Impact",
+        "source": "https://ncert.nic.in/textbook/pdf/kecs111.pdf"
+      }
+    ]
+  },
+  {
+    "id": "kehp1",
+    "classes": [
+      "11"
+    ],
+    "subject": "Health and Physical Education",
+    "title": "Health and Physical Education",
+    "source": "https://ncert.nic.in/textbook.php?kehp1=0-11",
+    "cover": "books/covers/kehp1.jpg",
+    "chapters": [
+      {
+        "id": "kehp101",
+        "title": "Physical Education",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_314507109761884160126619/kehp101.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/kehp101.pdf"
+      },
+      {
+        "id": "kehp102",
+        "title": "Understanding Health",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_314507112953462784126620/kehp102.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/kehp102.pdf"
+      },
+      {
+        "id": "kehp103",
+        "title": "Physical and Physiological Aspects of Physical Education and Sports",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_31450714029900595211/kehp103.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/kehp103.pdf"
+      },
+      {
+        "id": "kehp104",
+        "title": "Individual Games",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_314507141449785344126640/kehp104.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/kehp104.pdf"
+      },
+      {
+        "id": "kehp105",
+        "title": "Team Games",
+        "source": "https://ncert.nic.in/textbook/pdf/kehp105.pdf"
+      },
+      {
+        "id": "kehp106",
+        "title": "Yoga and its Relevance in the Modern Times",
+        "source": "https://ncert.nic.in/textbook/pdf/kehp106.pdf"
+      },
+      {
+        "id": "kehp107",
+        "title": "Safety and Security",
+        "source": "https://ncert.nic.in/textbook/pdf/kehp107.pdf"
+      },
+      {
+        "id": "kehp108",
+        "title": "Health Related Physical Fitness",
+        "source": "https://ncert.nic.in/textbook/pdf/kehp108.pdf"
+      },
+      {
+        "id": "kehp109",
+        "title": "Measurement and Evaluation",
+        "source": "https://ncert.nic.in/textbook/pdf/kehp109.pdf"
+      },
+      {
+        "id": "kehp110",
+        "title": "Tournaments and Competitions",
+        "source": "https://ncert.nic.in/textbook/pdf/kehp110.pdf"
+      },
+      {
+        "id": "kehp111",
+        "title": "Adventure Sports",
+        "source": "https://ncert.nic.in/textbook/pdf/kehp111.pdf"
+      }
+    ]
+  },
+  {
+    "id": "lemh1",
+    "classes": [
+      "12"
+    ],
     "subject": "Mathematics",
-    "title": "Standard Mathematics",
-    "theme": "puffer-dark",
-    "tabLabel": "MATH-X",
-    "accentColor": "#1A1D20",
-    "zipFile": "/books/class-10-math.zip",
-    "fileSize": "32.0 MB",
+    "title": "Mathematics Part-I",
+    "source": "https://ncert.nic.in/textbook.php?lemh1=0-6",
+    "cover": "books/covers/lemh1.jpg",
     "chapters": [
-      { "num": "01", "title": "Real Numbers", "pages": 18, "pdfPath": "https://ncert.nic.in/textbook/pdf/jemh101.pdf" },
-      { "num": "02", "title": "Polynomials", "pages": 20, "pdfPath": "https://ncert.nic.in/textbook/pdf/jemh102.pdf" }
+      {
+        "id": "lemh101",
+        "title": "Relations and Functions",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312986222100078592156/lemh101.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/lemh101.pdf"
+      },
+      {
+        "id": "lemh102",
+        "title": "Inverse Trigonometric Functions",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312986222161698816144/lemh102.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/lemh102.pdf"
+      },
+      {
+        "id": "lemh103",
+        "title": "Matrices",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_31298622243783475211/lemh103.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/lemh103.pdf"
+      },
+      {
+        "id": "lemh104",
+        "title": "Determinants",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312986222273691648161/lemh104.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/lemh104.pdf"
+      },
+      {
+        "id": "lemh105",
+        "title": "Continuity and Differentiability",
+        "source": "https://ncert.nic.in/textbook/pdf/lemh105.pdf"
+      },
+      {
+        "id": "lemh106",
+        "title": "Application of Derivatives",
+        "source": "https://ncert.nic.in/textbook/pdf/lemh106.pdf"
+      }
     ]
   },
   {
-    "id": "c9-sci",
-    "classNum": "9",
-    "subject": "Science",
-    "title": "General Science",
-    "theme": "felt-grey",
-    "tabLabel": "SCI-IX",
-    "accentColor": "#8E939B",
-    "zipFile": "/books/class-9-science.zip",
-    "fileSize": "31.4 MB",
+    "id": "lemh2",
+    "classes": [
+      "12"
+    ],
+    "subject": "Mathematics",
+    "title": "Mathematics Part-II",
+    "source": "https://ncert.nic.in/textbook.php?lemh2=0-7",
+    "cover": "books/covers/lemh2.jpg",
     "chapters": [
-      { "num": "01", "title": "Matter in Our Surroundings", "pages": 16, "pdfPath": "https://ncert.nic.in/textbook/pdf/iesc101.pdf" },
-      { "num": "02", "title": "Force and Laws of Motion", "pages": 28, "pdfPath": "https://ncert.nic.in/textbook/pdf/iesc108.pdf" }
+      {
+        "id": "lemh201",
+        "title": "Integrals",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312986222394155008158/lemh201.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/lemh201.pdf"
+      },
+      {
+        "id": "lemh202",
+        "title": "Application Of Integrals",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312986222412693504163/lemh202.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/lemh202.pdf"
+      },
+      {
+        "id": "lemh203",
+        "title": "Differential Equations",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312986222442479616164/lemh203.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/lemh203.pdf"
+      },
+      {
+        "id": "lemh204",
+        "title": "Vector Algebra",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312986222480744448159/lemh204.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/lemh204.pdf"
+      },
+      {
+        "id": "lemh205",
+        "title": "Three Dimensional Geometry",
+        "source": "https://ncert.nic.in/textbook/pdf/lemh205.pdf"
+      },
+      {
+        "id": "lemh206",
+        "title": "Linear Programming",
+        "source": "https://ncert.nic.in/textbook/pdf/lemh206.pdf"
+      },
+      {
+        "id": "lemh207",
+        "title": "Probability",
+        "source": "https://ncert.nic.in/textbook/pdf/lemh207.pdf"
+      }
+    ]
+  },
+  {
+    "id": "leph1",
+    "classes": [
+      "12"
+    ],
+    "subject": "Physics",
+    "title": "Physics Part-I",
+    "source": "https://ncert.nic.in/textbook.php?leph1=0-8",
+    "cover": "books/covers/leph1.jpg",
+    "chapters": [
+      {
+        "id": "leph101",
+        "title": "Electric Charges And Fields",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312986227906150400126/leph101.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/leph101.pdf"
+      },
+      {
+        "id": "leph102",
+        "title": "Electrostatic Potential And Capacitance",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312986227949854720127/leph102.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/leph102.pdf"
+      },
+      {
+        "id": "leph103",
+        "title": "Current Electricity",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312986228242579456112/leph103.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/leph103.pdf"
+      },
+      {
+        "id": "leph104",
+        "title": "Moving Charges And Magnetism",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312986228269539328113/leph104.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/leph104.pdf"
+      },
+      {
+        "id": "leph105",
+        "title": "Magnetism and Matter",
+        "source": "https://ncert.nic.in/textbook/pdf/leph105.pdf"
+      },
+      {
+        "id": "leph106",
+        "title": "Electromagnetic Induction",
+        "source": "https://ncert.nic.in/textbook/pdf/leph106.pdf"
+      },
+      {
+        "id": "leph107",
+        "title": "Alternating Current",
+        "source": "https://ncert.nic.in/textbook/pdf/leph107.pdf"
+      },
+      {
+        "id": "leph108",
+        "title": "Electromagnetic Waves",
+        "source": "https://ncert.nic.in/textbook/pdf/leph108.pdf"
+      }
+    ]
+  },
+  {
+    "id": "leph2",
+    "classes": [
+      "12"
+    ],
+    "subject": "Physics",
+    "title": "Physics Part-II",
+    "source": "https://ncert.nic.in/textbook.php?leph2=0-6",
+    "cover": "books/covers/leph2.jpg",
+    "chapters": [
+      {
+        "id": "leph201",
+        "title": "Ray Optics And Optical Instruments",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312986228408139776114/leph201.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/leph201.pdf"
+      },
+      {
+        "id": "leph202",
+        "title": "Wave Optics",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312986228185751552131/leph202.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/leph202.pdf"
+      },
+      {
+        "id": "leph203",
+        "title": "Dual Nature Of Radiation And Matter",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312986228475609088115/leph203.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/leph203.pdf"
+      },
+      {
+        "id": "leph204",
+        "title": "Atoms",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312986228261437440157/leph204.pdf",
+        "license": "CC BY-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nd/4.0/",
+        "file": "books/chapters/leph204.pdf"
+      },
+      {
+        "id": "leph205",
+        "title": "Nuclei",
+        "source": "https://ncert.nic.in/textbook/pdf/leph205.pdf"
+      },
+      {
+        "id": "leph206",
+        "title": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+        "source": "https://ncert.nic.in/textbook/pdf/leph206.pdf"
+      }
+    ]
+  },
+  {
+    "id": "lebo1",
+    "classes": [
+      "12"
+    ],
+    "subject": "Biology",
+    "title": "Biology",
+    "source": "https://ncert.nic.in/textbook.php?lebo1=0-13",
+    "cover": "books/covers/lebo1.jpg",
+    "chapters": [
+      {
+        "id": "lebo101",
+        "title": "Sexual Reproduction In Flowering Plants",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312986675876724736120/lebo101.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/lebo101.pdf"
+      },
+      {
+        "id": "lebo102",
+        "title": "Human Reproduction",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_31298667624280883216/lebo102.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/lebo102.pdf"
+      },
+      {
+        "id": "lebo103",
+        "title": "Reproductive Health",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312986676794597376132/lebo103.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/lebo103.pdf"
+      },
+      {
+        "id": "lebo104",
+        "title": "Principles Of Inheritance And Variation",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312986676789035008121/lebo104.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/lebo104.pdf"
+      },
+      {
+        "id": "lebo105",
+        "title": "Molecular Basis of Inheritance",
+        "source": "https://ncert.nic.in/textbook/pdf/lebo105.pdf"
+      },
+      {
+        "id": "lebo106",
+        "title": "Evolution",
+        "source": "https://ncert.nic.in/textbook/pdf/lebo106.pdf"
+      },
+      {
+        "id": "lebo107",
+        "title": "Human Health and Disease",
+        "source": "https://ncert.nic.in/textbook/pdf/lebo107.pdf"
+      },
+      {
+        "id": "lebo108",
+        "title": "Microbes in Human Welfare",
+        "source": "https://ncert.nic.in/textbook/pdf/lebo108.pdf"
+      },
+      {
+        "id": "lebo109",
+        "title": "Biotechnology: Principles and Processes",
+        "source": "https://ncert.nic.in/textbook/pdf/lebo109.pdf"
+      },
+      {
+        "id": "lebo110",
+        "title": "Biotechnology and its Applications",
+        "source": "https://ncert.nic.in/textbook/pdf/lebo110.pdf"
+      },
+      {
+        "id": "lebo111",
+        "title": "Organisms and Populations",
+        "source": "https://ncert.nic.in/textbook/pdf/lebo111.pdf"
+      },
+      {
+        "id": "lebo112",
+        "title": "Ecosystem",
+        "source": "https://ncert.nic.in/textbook/pdf/lebo112.pdf"
+      },
+      {
+        "id": "lebo113",
+        "title": "Biodiversity and Conservation",
+        "source": "https://ncert.nic.in/textbook/pdf/lebo113.pdf"
+      }
+    ]
+  },
+  {
+    "id": "lech1",
+    "classes": [
+      "12"
+    ],
+    "subject": "Chemistry",
+    "title": "Chemistry-I",
+    "source": "https://ncert.nic.in/textbook.php?lech1=0-5",
+    "cover": "books/covers/lech1.jpg",
+    "chapters": [
+      {
+        "id": "lech101",
+        "title": "Solutions",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312986226111307776192/lech101.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/lech101.pdf"
+      },
+      {
+        "id": "lech102",
+        "title": "Electrochemistry",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312986226177908736121/lech102.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/lech102.pdf"
+      },
+      {
+        "id": "lech103",
+        "title": "Chemical Kinetics",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312986226275926016193/lech103.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/lech103.pdf"
+      },
+      {
+        "id": "lech104",
+        "title": "The d- and f-block elements",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312986226679595008178/lech104.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/lech104.pdf"
+      },
+      {
+        "id": "lech105",
+        "title": "Coordination Compounds",
+        "source": "https://ncert.nic.in/textbook/pdf/lech105.pdf"
+      }
+    ]
+  },
+  {
+    "id": "lech2",
+    "classes": [
+      "12"
+    ],
+    "subject": "Chemistry",
+    "title": "Chemistry-II",
+    "source": "https://ncert.nic.in/textbook.php?lech2=0-5",
+    "cover": "books/covers/lech2.jpg",
+    "chapters": [
+      {
+        "id": "lech201",
+        "title": "Haloalkanes And Haloarenes",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312986226820702208180/lech201.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/lech201.pdf"
+      },
+      {
+        "id": "lech202",
+        "title": "Alcohols; Phenols And Ethers",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312986226870935552196/lech202.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/lech202.pdf"
+      },
+      {
+        "id": "lech203",
+        "title": "Aldehydes; Ketones And Carboxylic Acids",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312986226907054080181/lech203.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/lech203.pdf"
+      },
+      {
+        "id": "lech204",
+        "title": "Amines",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_312986226946433024197/lech204.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/lech204.pdf"
+      },
+      {
+        "id": "lech205",
+        "title": "Biomolecules",
+        "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf"
+      }
+    ]
+  },
+  {
+    "id": "lecs1",
+    "classes": [
+      "12"
+    ],
+    "subject": "Computer Science",
+    "title": "Computer Science",
+    "source": "https://ncert.nic.in/textbook.php?lecs1=0-13",
+    "cover": "books/covers/lecs1.jpg",
+    "chapters": [
+      {
+        "id": "lecs101",
+        "title": "Exception Handling in Python",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_31331867602071552014232/lecs101.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/lecs101.pdf"
+      },
+      {
+        "id": "lecs102",
+        "title": "File Handling in Python",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_31331868173125222414489/lecs102.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/lecs102.pdf"
+      },
+      {
+        "id": "lecs103",
+        "title": "Stack",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_31331868471601561614492/lecs103.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/lecs103.pdf"
+      },
+      {
+        "id": "lecs104",
+        "title": "Queue",
+        "source": "https://obj.diksha.gov.in/ntp-content-production/content/assets/do_31331868854835609614500/lecs104.pdf",
+        "license": "CC BY-NC-ND 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "file": "books/chapters/lecs104.pdf"
+      },
+      {
+        "id": "lecs105",
+        "title": "Sorting",
+        "source": "https://ncert.nic.in/textbook/pdf/lecs105.pdf"
+      },
+      {
+        "id": "lecs106",
+        "title": "Searching",
+        "source": "https://ncert.nic.in/textbook/pdf/lecs106.pdf"
+      },
+      {
+        "id": "lecs107",
+        "title": "Understanding Data",
+        "source": "https://ncert.nic.in/textbook/pdf/lecs107.pdf"
+      },
+      {
+        "id": "lecs108",
+        "title": "Database Concepts",
+        "source": "https://ncert.nic.in/textbook/pdf/lecs108.pdf"
+      },
+      {
+        "id": "lecs109",
+        "title": "Structured Query Language (SQL)",
+        "source": "https://ncert.nic.in/textbook/pdf/lecs109.pdf"
+      },
+      {
+        "id": "lecs110",
+        "title": "Computer Networks",
+        "source": "https://ncert.nic.in/textbook/pdf/lecs110.pdf"
+      },
+      {
+        "id": "lecs111",
+        "title": "Data Communication",
+        "source": "https://ncert.nic.in/textbook/pdf/lecs111.pdf"
+      },
+      {
+        "id": "lecs112",
+        "title": "Security Aspects",
+        "source": "https://ncert.nic.in/textbook/pdf/lecs112.pdf"
+      },
+      {
+        "id": "lecs113",
+        "title": "Project Based Learning",
+        "source": "https://ncert.nic.in/textbook/pdf/lecs113.pdf"
+      }
+    ]
+  },
+  {
+    "id": "kehb1",
+    "classes": [
+      "11"
+    ],
+    "subject": "English",
+    "title": "Hornbill",
+    "source": "https://ncert.nic.in/textbook.php?kehb1=0-14",
+    "cover": "books/covers/kehb1.jpg",
+    "chapters": [
+      {
+        "id": "kehb101",
+        "title": "The Portrait of a Lady",
+        "source": "https://ncert.nic.in/textbook/pdf/kehb101.pdf",
+        "file": "books/chapters/kehb101.pdf"
+      },
+      {
+        "id": "kehb102",
+        "title": "We’re Not Afraid to Die… if We Can All Be Together",
+        "source": "https://ncert.nic.in/textbook/pdf/kehb102.pdf",
+        "file": "books/chapters/kehb102.pdf"
+      },
+      {
+        "id": "kehb103",
+        "title": "Discovering Tut: The Saga Continues",
+        "source": "https://ncert.nic.in/textbook/pdf/kehb103.pdf",
+        "file": "books/chapters/kehb103.pdf"
+      },
+      {
+        "id": "kehb104",
+        "title": "The Ailing Planet: The Green Movement’s Role",
+        "source": "https://ncert.nic.in/textbook/pdf/kehb104.pdf",
+        "file": "books/chapters/kehb104.pdf"
+      },
+      {
+        "id": "kehb105",
+        "title": "The Adventure",
+        "source": "https://ncert.nic.in/textbook/pdf/kehb105.pdf"
+      },
+      {
+        "id": "kehb106",
+        "title": "Silk Road",
+        "source": "https://ncert.nic.in/textbook/pdf/kehb106.pdf"
+      },
+      {
+        "id": "kehb107",
+        "title": "Note-making",
+        "source": "https://ncert.nic.in/textbook/pdf/kehb111.pdf"
+      },
+      {
+        "id": "kehb108",
+        "title": "Summarising",
+        "source": "https://ncert.nic.in/textbook/pdf/kehb112.pdf"
+      },
+      {
+        "id": "kehb109",
+        "title": "Sub-titling",
+        "source": "https://ncert.nic.in/textbook/pdf/kehb113.pdf"
+      },
+      {
+        "id": "kehb110",
+        "title": "Essay-writing",
+        "source": "https://ncert.nic.in/textbook/pdf/kehb114.pdf"
+      },
+      {
+        "id": "kehb111",
+        "title": "Letter-writing",
+        "source": "https://ncert.nic.in/textbook/pdf/kehb115.pdf"
+      },
+      {
+        "id": "kehb112",
+        "title": "Creative Writing",
+        "source": "https://ncert.nic.in/textbook/pdf/kehb116.pdf"
+      }
+    ]
+  },
+  {
+    "id": "kesp1",
+    "classes": [
+      "11"
+    ],
+    "subject": "English",
+    "title": "Snapshots",
+    "source": "https://ncert.nic.in/textbook.php?kesp1=0-5",
+    "cover": "books/covers/kesp1.jpg",
+    "chapters": [
+      {
+        "id": "kesp101",
+        "title": "The Summer of the Beautiful White Horse",
+        "source": "https://ncert.nic.in/textbook/pdf/kesp101.pdf",
+        "file": "books/chapters/kesp101.pdf"
+      },
+      {
+        "id": "kesp102",
+        "title": "The Address",
+        "source": "https://ncert.nic.in/textbook/pdf/kesp102.pdf",
+        "file": "books/chapters/kesp102.pdf"
+      },
+      {
+        "id": "kesp103",
+        "title": "Mother’s Day",
+        "source": "https://ncert.nic.in/textbook/pdf/kesp103.pdf",
+        "file": "books/chapters/kesp103.pdf"
+      },
+      {
+        "id": "kesp104",
+        "title": "Birth",
+        "source": "https://ncert.nic.in/textbook/pdf/kesp104.pdf",
+        "file": "books/chapters/kesp104.pdf"
+      },
+      {
+        "id": "kesp105",
+        "title": "The Tale of Melon City",
+        "source": "https://ncert.nic.in/textbook/pdf/kesp105.pdf"
+      }
+    ]
+  },
+  {
+    "id": "lefl1",
+    "classes": [
+      "12"
+    ],
+    "subject": "English",
+    "title": "Flamingo",
+    "source": "https://ncert.nic.in/textbook.php?lefl1=0-13",
+    "cover": "books/covers/lefl1.jpg",
+    "chapters": [
+      {
+        "id": "lefl101",
+        "title": "The Last Lesson",
+        "source": "https://ncert.nic.in/textbook/pdf/lefl101.pdf",
+        "file": "books/chapters/lefl101.pdf"
+      },
+      {
+        "id": "lefl102",
+        "title": "Lost Spring",
+        "source": "https://ncert.nic.in/textbook/pdf/lefl102.pdf",
+        "file": "books/chapters/lefl102.pdf"
+      },
+      {
+        "id": "lefl103",
+        "title": "Deep Water",
+        "source": "https://ncert.nic.in/textbook/pdf/lefl103.pdf",
+        "file": "books/chapters/lefl103.pdf"
+      },
+      {
+        "id": "lefl104",
+        "title": "The Rattrap",
+        "source": "https://ncert.nic.in/textbook/pdf/lefl104.pdf",
+        "file": "books/chapters/lefl104.pdf"
+      },
+      {
+        "id": "lefl105",
+        "title": "Indigo",
+        "source": "https://ncert.nic.in/textbook/pdf/lefl105.pdf"
+      },
+      {
+        "id": "lefl106",
+        "title": "Poets and Pancakes",
+        "source": "https://ncert.nic.in/textbook/pdf/lefl106.pdf"
+      },
+      {
+        "id": "lefl107",
+        "title": "The Interview",
+        "source": "https://ncert.nic.in/textbook/pdf/lefl107.pdf"
+      },
+      {
+        "id": "lefl108",
+        "title": "Going Places",
+        "source": "https://ncert.nic.in/textbook/pdf/lefl108.pdf"
+      },
+      {
+        "id": "lefl109",
+        "title": "My Mother at Sixty-Six",
+        "source": "https://ncert.nic.in/textbook/pdf/lefl111.pdf"
+      },
+      {
+        "id": "lefl110",
+        "title": "Keeping Quiet",
+        "source": "https://ncert.nic.in/textbook/pdf/lefl112.pdf"
+      },
+      {
+        "id": "lefl111",
+        "title": "A Thing of Beauty",
+        "source": "https://ncert.nic.in/textbook/pdf/lefl113.pdf"
+      },
+      {
+        "id": "lefl112",
+        "title": "A Roadside Stand",
+        "source": "https://ncert.nic.in/textbook/pdf/lefl114.pdf"
+      },
+      {
+        "id": "lefl113",
+        "title": "Aunt Jennifer’s Tigers",
+        "source": "https://ncert.nic.in/textbook/pdf/lefl115.pdf"
+      }
+    ]
+  },
+  {
+    "id": "levt1",
+    "classes": [
+      "12"
+    ],
+    "subject": "English",
+    "title": "Vistas",
+    "source": "https://ncert.nic.in/textbook.php?levt1=0-6",
+    "cover": "books/covers/levt1.jpg",
+    "chapters": [
+      {
+        "id": "levt101",
+        "title": "The Third Level",
+        "source": "https://ncert.nic.in/textbook/pdf/levt101.pdf",
+        "file": "books/chapters/levt101.pdf"
+      },
+      {
+        "id": "levt102",
+        "title": "The Tiger King",
+        "source": "https://ncert.nic.in/textbook/pdf/levt102.pdf",
+        "file": "books/chapters/levt102.pdf"
+      },
+      {
+        "id": "levt103",
+        "title": "Journey to the End of the Earth",
+        "source": "https://ncert.nic.in/textbook/pdf/levt103.pdf",
+        "file": "books/chapters/levt103.pdf"
+      },
+      {
+        "id": "levt104",
+        "title": "The Enemy",
+        "source": "https://ncert.nic.in/textbook/pdf/levt104.pdf",
+        "file": "books/chapters/levt104.pdf"
+      },
+      {
+        "id": "levt105",
+        "title": "On the Face of It",
+        "source": "https://ncert.nic.in/textbook/pdf/levt105.pdf"
+      },
+      {
+        "id": "levt106",
+        "title": "Memories of Childhood",
+        "source": "https://ncert.nic.in/textbook/pdf/levt106.pdf"
+      }
+    ]
+  },
+  {
+    "id": "cbse-pe12",
+    "classes": [
+      "12"
+    ],
+    "subject": "Physical Education",
+    "title": "Physical Education (CBSE)",
+    "source": "https://cbseacademic.nic.in/web_material/Manuals/PhysicalEducation12_2022.pdf",
+    "fullBookPdf": true,
+    "chapters": [
+      {
+        "id": "cbse-pe1201",
+        "title": "Management of Sporting Events",
+        "source": "https://cbseacademic.nic.in/web_material/Manuals/PhysicalEducation12_2022.pdf",
+        "page": 13
+      },
+      {
+        "id": "cbse-pe1202",
+        "title": "Children and Women in Sports",
+        "source": "https://cbseacademic.nic.in/web_material/Manuals/PhysicalEducation12_2022.pdf",
+        "page": 45
+      },
+      {
+        "id": "cbse-pe1203",
+        "title": "Yoga as a Preventive Measure for Lifestyle Disease",
+        "source": "https://cbseacademic.nic.in/web_material/Manuals/PhysicalEducation12_2022.pdf",
+        "page": 83
+      },
+      {
+        "id": "cbse-pe1204",
+        "title": "Physical Education and Sport for Children with Special Needs",
+        "source": "https://cbseacademic.nic.in/web_material/Manuals/PhysicalEducation12_2022.pdf",
+        "page": 135
+      },
+      {
+        "id": "cbse-pe1205",
+        "title": "Sports and Nutrition",
+        "source": "https://cbseacademic.nic.in/web_material/Manuals/PhysicalEducation12_2022.pdf",
+        "page": 171
+      },
+      {
+        "id": "cbse-pe1206",
+        "title": "Test and Measurement in Sports",
+        "source": "https://cbseacademic.nic.in/web_material/Manuals/PhysicalEducation12_2022.pdf",
+        "page": 211
+      },
+      {
+        "id": "cbse-pe1207",
+        "title": "Physiology and Injuries in Sports",
+        "source": "https://cbseacademic.nic.in/web_material/Manuals/PhysicalEducation12_2022.pdf",
+        "page": 239
+      },
+      {
+        "id": "cbse-pe1208",
+        "title": "Biomechanics and Sports",
+        "source": "https://cbseacademic.nic.in/web_material/Manuals/PhysicalEducation12_2022.pdf",
+        "page": 277
+      },
+      {
+        "id": "cbse-pe1209",
+        "title": "Psychology and Sports",
+        "source": "https://cbseacademic.nic.in/web_material/Manuals/PhysicalEducation12_2022.pdf",
+        "page": 319
+      },
+      {
+        "id": "cbse-pe1210",
+        "title": "Training in Sports",
+        "source": "https://cbseacademic.nic.in/web_material/Manuals/PhysicalEducation12_2022.pdf",
+        "page": 365
+      }
     ]
   }
 ]

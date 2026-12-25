@@ -1,0 +1,77 @@
+﻿.nc-library { min-width:0; color:var(--slate-900); background:var(--paper,#f8f6f2); border-radius:24px; padding:clamp(14px,2.5vw,32px); font:500 14px/1.5 var(--font-body); overflow-wrap:anywhere }
+.nc-library h2,.nc-library h3,.nc-book strong { font-family:var(--font-heading); line-height:1.25 }
+.nc-library button,.nc-download { font:inherit; color:inherit; border:1px solid #d3ded5; background:white; border-radius:10px; padding:9px 13px; cursor:pointer; text-decoration:none }
+.nc-library button:focus-visible,.nc-library a:focus-visible,.nc-library input:focus-visible { outline:3px solid #278452; outline-offset:2px }
+.nc-library button:hover:enabled,.nc-library a:hover { border-color:#278452 }
+.nc-library button:disabled { opacity:.48; cursor:default }
+.nc-mast,.nc-readerbar,.nc-tools,.nc-grades,.nc-search { display:flex; align-items:center; gap:12px }
+.nc-mast { background:linear-gradient(110deg,#0d381e,#1b5e38); color:white; justify-content:space-between; padding:20px clamp(18px,3vw,32px); border-radius:18px }
+.nc-mast small { font:500 12px 'Audiowide',var(--font-body); letter-spacing:.07em }
+.nc-mast h2 { font-size:clamp(23px,3vw,32px); letter-spacing:-.04em; margin-top:4px }
+.nc-tools { margin:20px 0 8px; flex-wrap:wrap; justify-content:space-between }
+.nc-grades { background:#e7ece6; border-radius:13px; padding:4px; gap:2px }
+.nc-grades button { background:transparent; border-color:transparent; font-weight:650 }
+.nc-grades button[aria-pressed=true] { background:white; color:#14532d; box-shadow:0 2px 5px #14392315 }
+.nc-search { background:white; border:1px solid #d3ded5; border-radius:12px; padding:10px 14px; width:min(100%,340px) }
+.nc-search input { flex:1; width:0; background:white; color:var(--slate-900); border:0; font:inherit }
+.nc-count,.nc-library small,.nc-booklink span span { font-size:12px }
+.nc-count { margin:12px 0; color:#526354 }
+.nc-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(175px,100%),1fr)); gap:16px }
+.nc-book { min-width:0; background:white; border:1px solid #dde3da; border-radius:16px; overflow:hidden; transition:border-color .18s,box-shadow .18s }
+.nc-book:hover { border-color:#b5cbbb; box-shadow:0 5px 16px #14392312 }
+.nc-library .nc-booklink { text-align:left; width:100%; padding:10px 10px 14px; border:0; border-radius:0; height:100%; display:flex; flex-direction:column; gap:12px; background:white }
+.nc-library .nc-booklink:focus-visible { outline-offset:-3px }
+.nc-book:has(.nc-hit) .nc-booklink { height:auto }
+.nc-cover { box-sizing:border-box; background:#edf1e9; display:grid; grid-template:minmax(0,1fr)/minmax(0,1fr); place-items:center; width:100%; height:192px; flex:none; padding:12px; overflow:hidden; border-radius:10px; color:#285a3d }
+.nc-cover img { display:block; min-width:0; min-height:0; width:auto; height:auto; max-width:100%; max-height:100%; object-fit:contain; box-shadow:3px 4px 7px #0f271f22 }
+.nc-booklink>span:last-child { padding:0 3px; display:grid; gap:4px }
+.nc-book small,.nc-credit { color:#45634c }
+.nc-book strong { font-size:15px }
+.nc-library .nc-hit { display:block; width:100%; border-radius:0; text-align:left; color:#14532d; background:#f2f7ef; font-size:13px }
+.nc-readerbar { flex-wrap:wrap; background:white; border-radius:14px; padding:12px; margin-bottom:14px }
+.nc-readerbar>div { flex:1; min-width:min(180px,100%) }
+.nc-readerbar h2 { font-size:18px }
+.nc-readerbar button,.nc-download,.nc-library .nc-toggle { display:inline-flex; align-items:center; gap:6px }
+.nc-readerbar .nc-download { color:white; background:#14532d; border-color:#14532d }
+.nc-reading { display:grid; grid-template-columns:minmax(150px,24%) minmax(0,1fr); gap:12px; align-items:start }
+.nc-chapters,.nc-paper { min-width:0; border-radius:14px; border:1px solid #d9e1d8; background:white; overflow:hidden }
+.nc-chapters-heading { display:flex; align-items:center; gap:10px; padding:14px; background:#f4f7f2; border-bottom:1px solid #dfe8dd }
+.nc-chapters-icon { display:grid; place-items:center; flex:none; width:36px; height:36px; border-radius:10px; background:#e1ece1; color:#205637 }
+.nc-chapters-heading h3 { margin:0; font-size:15px; color:#173d28 }
+.nc-chapters-heading p { margin:2px 0 0; font-size:12px; color:#526354 }
+.nc-chapter-list { display:grid; gap:4px; margin:0; padding:8px; max-height:calc(72dvh - 30px); overflow-y:auto; list-style:none }
+.nc-chapter-list li { min-width:0 }
+.nc-library .nc-chapter-list button { display:grid; grid-template-columns:32px minmax(0,1fr); align-items:start; gap:9px; width:100%; padding:8px; border:1px solid transparent; text-align:start }
+.nc-library .nc-chapter-list button:hover { background:#f4f7f2; border-color:#dfe8dd }
+.nc-chapter-number { display:grid; place-items:center; min-height:27px; border-radius:7px; background:#eff3ee; color:#45634c; font-size:12px; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap }
+.nc-chapter-title { align-self:center; font-size:14px; line-height:1.4; overflow-wrap:break-word }
+.nc-library .nc-chapter-list button[aria-current=page] { color:#104b31; border-color:#bdd8c4; background:#eaf4eb; font-weight:700 }
+.nc-chapter-list button[aria-current=page] .nc-chapter-number { color:white; background:#14532d }
+.nc-empty { min-height:260px; display:grid; align-content:center; justify-items:center; padding:20px; text-align:center; gap:10px }
+.nc-credit { display:block; margin-top:10px }
+.nc-credit a,.nc-empty a { color:#14532d }
+.nc-library .nc-toggle { display:none }
+.nc-pdf-status { margin:0; padding:8px 14px; background:#f4f7f2; color:#45634c; font-size:13px }
+.nc-pdf-scroll { box-sizing:border-box; height:72dvh; overflow-y:auto; scrollbar-gutter:stable; background:#e9eee8; padding:12px; }
+.nc-pdf-scroll:focus-visible { outline:2px solid #278452; outline-offset:-2px }
+.nc-page { display:grid; grid-template:minmax(0,1fr)/minmax(0,1fr); place-items:center; max-width:900px; margin:0 auto 12px; background:white; box-shadow:0 2px 5px #14392318 }
+.nc-page:last-child { margin-bottom:0 }
+.nc-page canvas { display:block; width:100%; height:100%; min-height:0; min-width:0; object-fit:contain }
+.nc-page canvas[hidden] { display:none }
+@media(max-width:760px){
+.nc-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
+.nc-cover{height:135px}
+.nc-pdf-scroll{height:74dvh;padding:6px}
+.nc-reading{grid-template-columns:minmax(0,1fr)}
+.nc-library .nc-toggle{display:inline-flex;margin-bottom:8px}
+.nc-chapters:not(.open){display:none}
+.nc-chapter-list{max-height:42dvh}
+.nc-search{width:100%}
+.nc-reader{padding:8px}
+.ncert-dashboard>aside{position:fixed;inset:8px auto 8px 8px;z-index:50;overflow-y:auto}
+.ncert-dashboard header:has(>h1){padding-left:54px!important}
+.ncert-dashboard header div:has(>input){display:none!important}
+}
+.nc-library .nc-readerbar .nc-lecture {display:inline-flex;align-items:center;gap:8px;background:#155435;color:white;border:1px solid #26704a;font-weight:700}
+[data-study-theme=dark] .nc-library .nc-readerbar .nc-lecture {background:#254c36;color:#e5ffed;border-color:#56896a}
+.nc-library .nc-readerbar .nc-lecture:hover {background:#246b46;color:white}

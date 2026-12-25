@@ -16,7 +16,7 @@ const AuthContext = createContext();
 
 export function AuthProvider({ children }) {
   const [currentUser, setCurrentUser] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(Boolean(auth));
 
   const signupWithEmail = async (email, password) => {
     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
@@ -48,7 +48,7 @@ export function AuthProvider({ children }) {
   };
 
   const resendVerification = async () => {
-    if (auth.currentUser && !auth.currentUser.emailVerified) {
+    if (auth?.currentUser && !auth.currentUser.emailVerified) {
       await sendEmailVerification(auth.currentUser, {
         url: window.location.origin + window.location.pathname + '#dashboard',
         handleCodeInApp: false
@@ -59,7 +59,7 @@ export function AuthProvider({ children }) {
   };
 
   const checkVerification = async () => {
-    if (auth.currentUser) {
+    if (auth?.currentUser) {
       await auth.currentUser.reload();
       setCurrentUser({ ...auth.currentUser });
       return auth.currentUser.emailVerified;
@@ -68,6 +68,7 @@ export function AuthProvider({ children }) {
   };
 
   useEffect(() => {
+    if (!auth) return;
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setCurrentUser(user);
       setLoading(false);

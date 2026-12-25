@@ -5,6 +5,7 @@ node_modules/
 
 # Production Build Output
 dist/
+public/pdfjs/
 dist-ssr/
 *.local
 

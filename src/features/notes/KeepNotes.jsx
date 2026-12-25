@@ -32,7 +32,7 @@ import {
   Plus
 } from 'lucide-react';
 import KeepNotes from '../notes/KeepNotes';
-import MockTest from '../mock-test/MockTest';
+import Quiz from '../quiz/Quiz';
 import NcertHub from '../ncert/NcertHub';
 import VideoTunnel from '../player/VideoTunnel';
 import SocraticAI from '../socratic/SocraticAI';
@@ -46,7 +46,7 @@ const DEFAULT_SUBJECTS = [
   { id: 'cs', name: 'Comp Science' }
 ];
 
-export default function Dashboard({ onNavigate }) {
+export default function Dashboard({ onNavigate, user }) {
   const [activeView, setActiveView] = useState('dashboard');
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
 
@@ -76,7 +76,7 @@ export default function Dashboard({ onNavigate }) {
 
   const openNcertTab = () => {
     const origin = window.location.href.split('?')[0].split('#')[0];
-    window.open(`${origin}?page=ncert#ncert`, '_blank');
+    window.location.assign(origin + '#ncert');
   };
 
   const handleAddBooklet = () => {
@@ -252,7 +252,7 @@ export default function Dashboard({ onNavigate }) {
                   }}
                 >
                   <HelpCircle size={18} color={activeView === 'quiz' ? '#15803d' : '#a1a1aa'} />
-                  <span>Live Quiz</span>
+                  <span>Quiz</span>
                 </button>
 
                 <button 
@@ -1120,7 +1120,7 @@ export default function Dashboard({ onNavigate }) {
           /* ================= ACTIVE TOOL SUBVIEW (NO DUPLICATE HEADER) ================= */
           <div style={{ width: '100%' }}>
             {activeView === 'notes' && <KeepNotes />}
-            {activeView === 'quiz' && <MockTest active={true} onBackToDashboard={() => setActiveView('dashboard')} />}
+            {activeView === 'quiz' && <Quiz key={user?.uid || 'guest'} uid={user?.uid} />}
             {activeView === 'player' && <VideoTunnel onBackToDashboard={() => setActiveView('dashboard')} />}
             {activeView === 'socratic' && <SocraticAI hint="idle" setHint={() => {}} onBackToDashboard={() => setActiveView('dashboard')} />}
             {activeView === 'profile' && (

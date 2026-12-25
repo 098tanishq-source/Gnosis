@@ -226,7 +226,7 @@ You can ask any doubt, paste a mock test question, discuss your notes, or **uplo
             <button
               onClick={() => {
                 const baseUrl = window.location.href.split('?')[0].split('#')[0];
-                window.open(`${baseUrl}?page=ncert#ncert`, '_blank');
+                window.location.assign(baseUrl + '#ncert');
               }}
               style={{
                 flex: 1,

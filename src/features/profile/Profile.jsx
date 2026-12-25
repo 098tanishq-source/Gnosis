@@ -68,7 +68,7 @@ const getInitialUserData = (user) => {
 };
 
 export default function Profile({ onBackToDashboard }) {
-  const activeUser = auth.currentUser;
+  const activeUser = auth?.currentUser;
   const [activeTab, setActiveTab] = useState('profile');
   const [saveStatus, setSaveStatus] = useState('');
   const [resendingEmail, setResendingEmail] = useState(false);
