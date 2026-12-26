@@ -1,0 +1,34 @@
+[data-study-theme] .gnosis-candidate-passport-page {
+  --profile-primary:#14532d;
+  --profile-muted:var(--night-muted,#52675a);
+  --profile-field:var(--night-raised,#f3f7f3);
+  --profile-ink:var(--night-text,#19291e);
+  --profile-border:var(--night-edge,#d7e4da);
+  background:var(--bg-outer);color:var(--profile-ink);
+}
+[data-study-theme] .gnosis-candidate-passport-page :is(.cp-white-card,.cp-sidebar-card,.cp-tab-content-card,.cp-tab-group) {
+  background:var(--bg-card);color:var(--profile-ink);border-color:var(--profile-border)
+}
+[data-study-theme] .gnosis-candidate-passport-page :is(.cp-btn-back,.cp-save,.cp-btn-edit-action,.cp-tab-btn.active,.cp-verify-btn) {
+  background:var(--profile-primary);color:white;border-radius:14px;text-transform:none;letter-spacing:normal
+}
+[data-study-theme] .gnosis-candidate-passport-page :is(.cp-btn-back,.cp-save,.cp-btn-edit-action,.cp-tab-btn.active,.cp-verify-btn):hover {background:#206c41!important;color:white}
+[data-study-theme] .gnosis-candidate-passport-page .cp-tab-btn:not(.active) {background:transparent;color:var(--profile-muted)}
+[data-study-theme] .gnosis-candidate-passport-page .cp-tab-btn:not(.active):hover {background:var(--profile-field);color:var(--profile-ink)}
+[data-study-theme] .gnosis-candidate-passport-page :is(.cp-candidate-title,.cp-sidebar-title,.cp-form-group label) {color:var(--profile-ink)}
+[data-study-theme] .gnosis-candidate-passport-page :is(.cp-candidate-class,.cp-candidate-meta,.cp-sidebar-subcaption,.cp-target-label) {color:var(--profile-muted)}
+[data-study-theme] .gnosis-candidate-passport-page :is(.cp-pill-track,.cp-target-pill-grey,.cp-focus-val,.cp-form-group input,.cp-form-group textarea) {background:var(--profile-field);color:var(--profile-ink);border-color:var(--profile-border)}
+[data-study-theme] .gnosis-candidate-passport-page :is(.cp-avatar-thumb-btn,.cp-banner-thumb-btn):is(:hover,.active) {border-color:#46965e;box-shadow:0 0 0 2px #46965e}
+[data-study-theme] .gnosis-candidate-passport-page :is(button,input,textarea):focus-visible {outline:3px solid var(--night-link,#267641);outline-offset:2px}
+[data-study-theme] .gnosis-candidate-passport-page :is(input,textarea)::placeholder {color:var(--profile-muted);opacity:1}
+[data-study-theme=dark] .gnosis-candidate-passport-page .cp-target-pill-green {background:#2a4c37;color:#caefd2}
+[data-study-theme=dark] .gnosis-candidate-passport-page .cp-verify-banner {background:#42371e;color:#ffdf99;border-color:#796637}
+
+/* Consistent dashboard typography for profile fields. */
+[data-study-theme] .gnosis-candidate-passport-page {font-family:var(--font-body);line-height:1.5}
+[data-study-theme] .gnosis-candidate-passport-page :is(button,input,textarea,select) {font-family:var(--font-body)}
+[data-study-theme] .gnosis-candidate-passport-page .cp-form-group label {
+  font-family:var(--font-body);font-size:13px;font-weight:600;text-transform:none;letter-spacing:normal;
+}
+[data-study-theme] .gnosis-candidate-passport-page .cp-form-group :is(input,textarea) {font-size:14px;line-height:1.6;font-weight:400}
+[data-study-theme] .gnosis-candidate-passport-page :is(h1,h2,h3,.cp-candidate-title) {font-family:var(--font-heading);letter-spacing:-.025em}

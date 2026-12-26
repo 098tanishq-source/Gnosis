@@ -1,3 +1,4 @@
+import './profile-theme.css';
 import React, { useState, useEffect } from 'react';
 import { 
   User, Edit3, CreditCard, Target, Shield, ArrowLeft, 
@@ -51,10 +52,7 @@ const getInitialUserData = (user) => {
     targetExam: 'JEE Advanced 2027',
     subTarget: 'CBSE Class 11',
     focusTopic: '',
-    rating: '4.8',
-    durationDays: 180,
-    percentile: '99.4 %/oile',
-    pyqsCommitted: 540,
+
     avatar: avatar,
     banner: BANNER_COLLECTION[0].url,
     bio: '',
@@ -192,18 +190,17 @@ export default function Profile({ onBackToDashboard }) {
     setTimeout(() => setEmailNotice(''), 4000);
   };
 
-  const heatmapSquares = Array.from({ length: 160 }, (_, i) => {
-    const intensity = (i * 7 + 13) % 5;
-    if (intensity === 0) return '#161b22';
-    if (intensity === 1) return '#0e4429';
-    if (intensity === 2) return '#006d32';
-    if (intensity === 3) return '#26a641';
-    return '#39d353';
-  });
+
 
   return (
     <div className="gnosis-candidate-passport-page">
       <style>{`
+        .cp-target-summary {display:grid;gap:16px;margin:20px 0}
+        .cp-target-summary dt {font-size:12px;opacity:.8}
+        .cp-target-summary dd {margin:4px 0;font-weight:700}
+        .gnosis-candidate-passport-page .cp-banner-thumbs {max-height:190px;overflow:auto}
+        .gnosis-candidate-passport-page .cp-btn-edit-action {background:#14532d;color:white}
+
         .gnosis-candidate-passport-page {
           width: 100%;
           min-height: 100vh;
@@ -785,35 +782,29 @@ export default function Profile({ onBackToDashboard }) {
               onClick={() => setActiveTab('profile')} 
               className={`cp-tab-btn ${activeTab === 'profile' ? 'active' : ''}`}
             >
-              <User size={13} /> 1. Profile
+              <User size={13} /> Profile
             </button>
             <button 
               type="button" 
               onClick={() => setActiveTab('edit')} 
               className={`cp-tab-btn ${activeTab === 'edit' ? 'active' : ''}`}
             >
-              <Edit3 size={13} /> 2. Edit Details
+              <Edit3 size={13} /> Edit Details
             </button>
-            <button 
-              type="button" 
-              onClick={() => setActiveTab('subscription')} 
-              className={`cp-tab-btn ${activeTab === 'subscription' ? 'active' : ''}`}
-            >
-              <CreditCard size={13} /> 3. Subscription & AI
-            </button>
+
             <button 
               type="button" 
               onClick={() => setActiveTab('target')} 
               className={`cp-tab-btn ${activeTab === 'target' ? 'active' : ''}`}
             >
-              <Target size={13} /> 4. Academic Target
+              <Target size={13} /> Academic Target
             </button>
             <button 
               type="button" 
               onClick={() => setActiveTab('security')} 
               className={`cp-tab-btn ${activeTab === 'security' ? 'active' : ''}`}
             >
-              <Shield size={13} /> 5. Security & Data
+              <Shield size={13} /> Security & Data
             </button>
           </div>
         </div>
@@ -828,7 +819,7 @@ export default function Profile({ onBackToDashboard }) {
               </span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              {emailNotice && <span style={{ color: '#047857' }}>{emailNotice}</span>}
+              {emailNotice && <span style={{ color: 'inherit' }}>{emailNotice}</span>}
               <button 
                 type="button" 
                 onClick={handleResendVerification} 
@@ -848,9 +839,7 @@ export default function Profile({ onBackToDashboard }) {
               <div className="cp-white-card">
                 <div className="cp-hero-banner-wrap">
                   <img src={profile.banner} alt="Candidate Banner" />
-                  <div className="cp-bookmark-badge">
-                    <Bookmark size={14} color="#000" />
-                  </div>
+
                 </div>
 
                 <div className="cp-hero-card-body">
@@ -862,8 +851,7 @@ export default function Profile({ onBackToDashboard }) {
                     <div>
                       <h1 className="cp-candidate-title">{profile.name}</h1>
                       <div className="cp-candidate-meta">
-                        <span>📍 {profile.location || 'Location unset'}</span>
-                        <span>•</span>
+                        {profile.location && <span>{profile.location} · </span>}
                         <span>@{profile.handle}</span>
                       </div>
                       <div className="cp-candidate-class">{profile.academicClass}</div>
@@ -884,28 +872,11 @@ export default function Profile({ onBackToDashboard }) {
                           )}
                         </div>
                       </div>
-                      <div>
-                        <div className="cp-target-label">Focus Topic</div>
-                        <div className="cp-focus-val">{profile.focusTopic || 'General Revision'}</div>
-                      </div>
                     </div>
                   </div>
 
                   <div className="cp-hero-bottom-bar">
-                    <div className="cp-stat-row">
-                      <div className="cp-num-stat">
-                        <span className="cp-num-stat-val">★ {profile.rating || '4.8'}</span>
-                        <span className="cp-num-stat-label">Rating</span>
-                      </div>
-                      <div className="cp-num-stat">
-                        <span className="cp-num-stat-val">{profile.durationDays || 180} Days</span>
-                        <span className="cp-num-stat-label">Duration</span>
-                      </div>
-                      <div className="cp-num-stat">
-                        <span className="cp-num-stat-val">{profile.percentile || '99.4 %/oile'}</span>
-                        <span className="cp-num-stat-label">Percentile</span>
-                      </div>
-                    </div>
+
 
                     <button 
                       type="button" 
@@ -918,21 +889,7 @@ export default function Profile({ onBackToDashboard }) {
                 </div>
               </div>
 
-              {/* Question Solving Repository Heatmap */}
-              <div className="cp-heatmap-card">
-                <div className="cp-heatmap-header">
-                  <div className="cp-heatmap-title">
-                    <span style={{ color: '#26a641' }}>✦</span> Question Solving Repository ({profile.durationDays || 180} Days)
-                  </div>
-                  <div className="cp-heatmap-count">{profile.pyqsCommitted || 540} PYQs Commits</div>
-                </div>
 
-                <div className="cp-heatmap-grid">
-                  {heatmapSquares.map((color, idx) => (
-                    <div key={idx} className="cp-heat-cell" style={{ backgroundColor: color }} />
-                  ))}
-                </div>
-              </div>
             </div>
 
             {/* Right Column: Avatar Collection + Banner Collection + Cloud Status */}
@@ -940,10 +897,10 @@ export default function Profile({ onBackToDashboard }) {
               <div className="cp-sidebar-card">
                 <div className="cp-sidebar-head">
                   <div className="cp-sidebar-title-group">
-                    <span className="cp-sidebar-subtag">Public/Avatar Collection</span>
+
                     <h3 className="cp-sidebar-title">Avatar Collection</h3>
                   </div>
-                  <span className="cp-sidebar-viewall">View All (11) &gt;</span>
+
                 </div>
 
                 <div className="cp-avatar-thumbs">
@@ -964,10 +921,10 @@ export default function Profile({ onBackToDashboard }) {
               <div className="cp-sidebar-card">
                 <div className="cp-sidebar-head">
                   <div className="cp-sidebar-title-group">
-                    <span className="cp-sidebar-subtag">Public/Banners Collection</span>
+
                     <h3 className="cp-sidebar-title">Banner Collection</h3>
                   </div>
-                  <span className="cp-sidebar-viewall">View All (9) &gt;</span>
+
                 </div>
 
                 <div className="cp-banner-thumbs">
@@ -984,17 +941,7 @@ export default function Profile({ onBackToDashboard }) {
                 </div>
               </div>
 
-              <div className="cp-telemetry-card">
-                <div className="cp-telemetry-head">
-                  <span className="cp-telemetry-title">Cloud Telemetry</span>
-                  <span className="cp-telemetry-badge">
-                    {saveStatus === 'synced' ? '✓ Synced to Cloud' : saveStatus === 'syncing' ? 'Syncing...' : 'Firebase Auth'}
-                  </span>
-                </div>
-                <p className="cp-telemetry-desc">
-                  Profile modifications are saved automatically to local memory and your candidate passport.
-                </p>
-              </div>
+
             </div>
           </div>
         )}
@@ -1005,17 +952,17 @@ export default function Profile({ onBackToDashboard }) {
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
               <div>
                 <h2 style={{ fontSize: 20, fontWeight: 900, margin: '0 0 4px 0' }}>Edit Candidate Details</h2>
-                <p style={{ fontSize: 13, color: '#64748b', margin: 0 }}>Update your handle, target credentials, and active preparation topic.</p>
+                <p style={{ fontSize: 13, color: 'var(--profile-muted)', margin: 0 }}>Update your personal details and academic goals.</p>
               </div>
 
               <button 
                 type="button" 
-                onClick={handleFormSave} 
+                className="cp-save" onClick={handleFormSave} 
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: 8,
-                  background: '#000000',
+                  background: 'var(--profile-primary)',
                   color: '#fff',
                   border: 'none',
                   padding: '10px 22px',
@@ -1070,15 +1017,6 @@ export default function Profile({ onBackToDashboard }) {
                 />
               </div>
 
-              <div className="cp-form-group">
-                <label>Focus Topic</label>
-                <input 
-                  type="text" 
-                  value={formData.focusTopic || ''} 
-                  placeholder="e.g. Physics - Optics"
-                  onChange={(e) => setFormData({ ...formData, focusTopic: e.target.value })} 
-                />
-              </div>
 
               <div className="cp-form-group">
                 <label>Academic Class / Stream</label>
@@ -1090,7 +1028,7 @@ export default function Profile({ onBackToDashboard }) {
                 />
               </div>
 
-              <div className="cp-form-group full">
+              <div className="cp-form-group">
                 <label>Location</label>
                 <input 
                   type="text" 
@@ -1113,46 +1051,23 @@ export default function Profile({ onBackToDashboard }) {
           </div>
         )}
 
-        {/* TAB 3: Subscription & AI */}
-        {activeTab === 'subscription' && (
-          <div className="cp-tab-content-card">
-            <h2 style={{ fontSize: 20, fontWeight: 900, margin: '0 0 8px 0' }}>Subscription & Socratic AI Engine</h2>
-            <p style={{ fontSize: 13, color: '#64748b', marginBottom: 24 }}>Active tier and telemetry parameters.</p>
-            <div style={{ background: '#f8fafc', padding: 20, borderRadius: 16, border: '1px solid #e2e8f0' }}>
-              <div style={{ fontSize: 14, fontWeight: 800, color: '#047857' }}>ASPIRANT PASS • ACTIVE</div>
-              <div style={{ fontSize: 12, color: '#475569', marginTop: 4 }}>Unlimited step-by-step hints, custom mock generations, and telemetry tracking.</div>
-            </div>
-          </div>
-        )}
+
 
         {/* TAB 4: Academic Target */}
         {activeTab === 'target' && (
           <div className="cp-tab-content-card">
-            <h2 style={{ fontSize: 20, fontWeight: 900, margin: '0 0 8px 0' }}>Academic Target & Syllabus Matrix</h2>
-            <p style={{ fontSize: 13, color: '#64748b', marginBottom: 24 }}>Tracking weightage and revision pacing across Physics, Chemistry, and Math.</p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16 }}>
-              <div style={{ padding: 16, background: '#f8fafc', borderRadius: 14, border: '1px solid #e2e8f0' }}>
-                <div style={{ fontSize: 11, fontWeight: 800, color: '#dc2626' }}>PHYSICS</div>
-                <div style={{ fontSize: 18, fontWeight: 900, marginTop: 4 }}>Optics & Modern</div>
-              </div>
-              <div style={{ padding: 16, background: '#f8fafc', borderRadius: 14, border: '1px solid #e2e8f0' }}>
-                <div style={{ fontSize: 11, fontWeight: 800, color: '#2563eb' }}>CHEMISTRY</div>
-                <div style={{ fontSize: 18, fontWeight: 900, marginTop: 4 }}>Organic Mechanisms</div>
-              </div>
-              <div style={{ padding: 16, background: '#f8fafc', borderRadius: 14, border: '1px solid #e2e8f0' }}>
-                <div style={{ fontSize: 11, fontWeight: 800, color: '#059669' }}>MATHEMATICS</div>
-                <div style={{ fontSize: 18, fontWeight: 900, marginTop: 4 }}>Calculus & Vectors</div>
-              </div>
-            </div>
+            <h2>Academic target</h2>
+            <dl className="cp-target-summary">{[['Class',profile.academicClass],['Exam',profile.targetExam],['Secondary target',profile.subTarget]].filter(([,v]) => v).map(([k,v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+            <button className="cp-btn-edit-action" onClick={() => setActiveTab('edit')}>Edit details</button>
           </div>
         )}
 
         {/* TAB 5: Security & Data (without database path) */}
         {activeTab === 'security' && (
           <div className="cp-tab-content-card">
-            <h2 style={{ fontSize: 20, fontWeight: 900, margin: '0 0 8px 0' }}>Security & Telemetry Credentials</h2>
-            <p style={{ fontSize: 13, color: '#64748b', marginBottom: 24 }}>Manage your authenticated session and candidate credentials.</p>
-            <div style={{ background: '#f8fafc', padding: 20, borderRadius: 16, border: '1px solid #e2e8f0', fontSize: 13 }}>
+            <h2 style={{ fontSize: 20, fontWeight: 900, margin: '0 0 8px 0' }}>Account details</h2>
+            <p style={{ fontSize: 13, color: 'var(--profile-muted)', marginBottom: 24 }}>Manage your authenticated session and candidate credentials.</p>
+            <div style={{ background: 'var(--profile-field)', padding: 20, borderRadius: 16, border: '1px solid #e2e8f0', fontSize: 13 }}>
               <div><strong>UID:</strong> {activeUser?.uid || 'Not signed in'}</div>
               <div style={{ marginTop: 6 }}><strong>Email:</strong> {activeUser?.email || 'N/A'}</div>
               <div style={{ marginTop: 6 }}>
