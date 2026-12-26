@@ -12,7 +12,7 @@ export default function SocraticAI({ onHome }) {
   const [chatThreads, setChatThreads] = useState([
     { id: 't-1', title: 'Friction on Incline θ Trap', category: 'error-booklet', time: 'Today' },
     { id: 't-2', title: 'JEE 2024 Rotational PYQ 14', category: 'pyqs', time: 'Yesterday' },
-    { id: 't-3', title: 'Mock Test 3: Sign Error Review', category: 'mock-test', time: '2d ago' },
+    { id: 't-3', title: 'Quiz 3: Sign Error Review', category: 'mock-test', time: '2d ago' },
     { id: 't-4', title: 'Thermodynamics Carnot Cycle', category: 'notes', time: '3d ago' }
   ]);
   const [activeThreadId, setActiveThreadId] = useState('t-1');
@@ -28,7 +28,7 @@ export default function SocraticAI({ onHome }) {
       time: '3:30 PM',
       text: `Hello! I'm your Socratic AI Coach.
 
-You can ask any doubt, paste a mock test question, discuss your notes, or **upload a diagram/screenshot** using the attachment button below. I will guide you step-by-step through the principles without giving away the answer immediately.`
+You can ask any doubt, paste a quiz question, discuss your notes, or **upload a diagram/screenshot** using the attachment button below. I will guide you step-by-step through the principles without giving away the answer immediately.`
     }
   ]);
 
@@ -198,7 +198,7 @@ You can ask any doubt, paste a mock test question, discuss your notes, or **uplo
                 id: `m-${Date.now()}`,
                 sender: 'ai',
                 time: 'Just now',
-                text: 'New Socratic session started. Ask any doubt, paste a mock test question, or upload a problem diagram below.'
+                text: 'New Socratic session started. Ask any doubt, paste a quiz question, or upload a problem diagram below.'
               }]);
             }}
             style={{
@@ -272,7 +272,7 @@ You can ask any doubt, paste a mock test question, discuss your notes, or **uplo
                 { id: 'notes', label: 'Notes' },
                 { id: 'error-booklet', label: 'Error Booklet' },
                 { id: 'pyqs', label: 'PYQs' },
-                { id: 'mock-test', label: 'Mock Tests' }
+                { id: 'mock-test', label: 'Quizzes' }
               ].map((cat) => {
                 const isActive = activeCategory === cat.id;
                 return (

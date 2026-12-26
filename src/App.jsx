@@ -1,10 +1,8 @@
 import { trackOpenTime } from './features/dashboard/openTime';
 import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import AboutSection from './Aboutsection';
 import MissionSection from './MissionSection';
-import ArchitectureSection from './ArchitectureSection';
 import QnaSection from './Qnasection';
-import { ArrowUpRight, ArrowDown, Plus, X, Lock, Mail } from 'lucide-react';
+import { ArrowUpRight, ArrowDown, X, Lock, Mail } from 'lucide-react';
 import Header from './components/Header';
 import BottomNav from './components/BottomNav';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -367,7 +365,7 @@ function StudyApp({ onHome, onLibrary, initialTab = 'test' }) {
 
 const HERO_IMAGE = `${import.meta.env.BASE_URL}hero-bg.png`;
 
-function Home({ onOpenDashboard, onOpenStudio, user, onOpenAuth, onLogout }) {
+function Home({ onOpenDashboard, user, onOpenAuth, onLogout }) {
   return (
     <div className="gnosis-home">
       <a className="skip-link" href="#home-main">Skip to content</a>
@@ -376,10 +374,8 @@ function Home({ onOpenDashboard, onOpenStudio, user, onOpenAuth, onLogout }) {
           GNOSIS<span style={{ color: '#be1c35' }}>.</span>
         </span>
         <nav aria-label="Main navigation" className="landing-links">
-          <a href="#about">About</a>
-          <a href="#mission">Mission</a>
-          <a href="#architecture">Architecture</a>
-          <a href="#questions">Q&amp;A</a>
+          <a href="#mission">Seva Initiative</a>
+          <a href="#questions">Common Questions</a>
         </nav>
         <div className="landing-account">
           {user ? (
@@ -437,7 +433,7 @@ function Home({ onOpenDashboard, onOpenStudio, user, onOpenAuth, onLogout }) {
             <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', alignItems: 'center' }}>
               <button 
                 type="button" 
-                onClick={() => onOpenStudio('test')} 
+                onClick={onOpenDashboard}
                 className="hero-cta"
                 style={{ border: 'none', background: '#be1c35', color: '#fff' }}
               >
@@ -467,39 +463,20 @@ function Home({ onOpenDashboard, onOpenStudio, user, onOpenAuth, onLogout }) {
                 {user ? 'Go to Dashboard' : auth ? 'Continue with Google' : 'Open Guest Dashboard'} <ArrowUpRight size={18} aria-hidden="true" />
               </button>
             </div>
-            <p className="hero-note">Official Google Auth Enabled &bull; Progress Synced</p>
           </div>
           <div className="hero-bottom">
-            <a href="#about">SCROLL TO DISCOVER <ArrowDown size={15} aria-hidden="true" /></a>
+            <a href="#mission">EXPLORE SEVA <ArrowDown size={15} aria-hidden="true" /></a>
             <span>STAY CURIOUS. <b style={{ color: '#be1c35' }}>GO DEEPER.</b></span>
           </div>
         </section>
 
-        <div className="capability-strip" aria-label="Explore in the studio">
-          <span style={{ cursor: 'pointer' }} onClick={() => onOpenStudio('test')}>01 / MOCK TESTS</span>
-          <Plus size={15} aria-hidden="true" />
-          <span style={{ cursor: 'pointer' }} onClick={() => onOpenStudio('ai')}>02 / SOCRATIC HINTS</span>
-          <Plus size={15} aria-hidden="true" />
-          <span style={{ cursor: 'pointer' }} onClick={() => onOpenStudio('ncert')}>03 / NCERT HUB</span>
-          <Plus size={15} aria-hidden="true" />
-          <span style={{ cursor: 'pointer' }} onClick={() => onOpenStudio('player')}>04 / TUNNEL PLAYER</span>
-        </div>
-
-        <div id="about">
-          <AboutSection />
-        </div>
-
         <div id="mission">
-          <MissionSection onExploreWorkspace={user ? onOpenDashboard : () => onOpenAuth('signup')} />
+          <MissionSection onExploreWorkspace={onOpenDashboard} />
         </div>
-
-        <div id="architecture">
-          <ArchitectureSection onLaunch={() => onOpenStudio('test')} />
-        </div>
-
         <div id="questions">
-          <QnaSection />
+          <QnaSection onOpenDashboard={onOpenDashboard} />
         </div>
+
       </main>
 
       <footer className="landing-footer">
@@ -626,7 +603,7 @@ export default function App() {
       )}
 
       {view === 'standalone-mocktest' && (
-        <Suspense fallback={<StandaloneLoader label="Mock Test Examination Engine" />}>
+        <Suspense fallback={<StandaloneLoader label="Quiz" />}>
           <div style={{ minHeight: '100vh', width: '100vw', background: '#F8FAFC', padding: '24px', boxSizing: 'border-box', overflowY: 'auto' }}>
             <MockTest active={true} />
           </div>
@@ -660,7 +637,6 @@ export default function App() {
           onOpenAuth={(mode) => setAuthModalState({ open: true, mode })}
           onLogout={handleLogout}
           onOpenDashboard={() => navigateTo('dashboard')} 
-          onOpenStudio={(tab) => tab === 'ncert' ? navigateTo('ncert') : navigateTo('studio', tab)} 
         />
       )}
     </ErrorBoundary>

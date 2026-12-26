@@ -26,13 +26,13 @@ Deploy `dist/` to static hosting. This is a client-only project; it does not req
 - `docs/ARCHITECTURE.md`: hierarchy, responsibilities, state ownership, data flow and extension points.
 - `docs/DESIGN-SYSTEM.md`: exact ZIP source mappings, fonts, colours and performance adaptations.
 - `docs/VALIDATION.md`: build sizes, checks and limitations.
-- `src/features/`: separate Mock Test, Socratic AI, NCERT Hub and Tunnel Player files.
+- `src/features/`: separate Quiz, Socratic AI, NCERT Hub and Tunnel Player files.
 
 ## What works
 
 - Three-question NTA-style practice, radio responses, question palette, Previous, Next, clearing a response, submission and retry.
 - +4 correct, −1 wrong, 0 unanswered. Every question receives analysis with the correct answer and explanation.
-- Monotonic per-question timing, cumulative across revisits; paused outside Mock Test and while the document is hidden. Strictly more than 30,000 ms triggers a time-trap badge.
+- Monotonic per-question timing, cumulative across revisits; paused outside Quiz and while the document is hidden. Strictly more than 30,000 ms triggers a time-trap badge.
 - Simulated Socratic hint with a delay and no final numeric solution.
 - Three expandable original chapter summaries and the requested green offline status badges.
 - Click-to-load responsive YouTube embed, unloaded on tab exit.

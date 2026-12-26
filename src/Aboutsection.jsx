@@ -7,7 +7,7 @@ const pillars = [
 ];
 const steps = [
  { icon:BookOpen, number:'01', title:'Build a foundation', text:'Explore the Class 11 physics chapter shelf and its topic summaries. Make a short list of ideas to revisit in your textbook.', detail:'NCERT HUB / READ & RECALL' },
- { icon:Focus, number:'02', title:'Put it into practice', text:'Try the three-question mock test. Choose your answers, move between questions, and submit when you are ready to review.', detail:'MOCK TEST / TRY & REVIEW' },
+ { icon:Focus, number:'02', title:'Put it into practice', text:'Try the three-question quiz. Choose your answers, move between questions, and submit when you are ready to review.', detail:'QUIZ / TRY & REVIEW' },
  { icon:Play, number:'03', title:'Close the gaps', text:'Use a sample Socratic hint or open a focused video lesson. Return to the question with a clearer understanding of the concept.', detail:'HINTS & VIDEO / REVISIT' },
 ];
 export default function AboutSection() {

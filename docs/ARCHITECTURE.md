@@ -21,7 +21,7 @@ flowchart TD
   Lazy --> Video[TunnelPlayer]
 ```
 
-`main.jsx` mounts React in StrictMode and imports shared styles and the initial font. `App.jsx` owns the current tab and renders one active feature. Mock Test stays mounted but hidden on other tabs to preserve answers without serializing state. Its clock is disabled when hidden. The other three feature modules are dynamically imported, and their UI unmounts when exited. The AI hint status lives in App so a revealed hint survives tab changes. An in-progress hint timeout is cancelled on exit and restarted on return.
+`main.jsx` mounts React in StrictMode and imports shared styles and the initial font. `App.jsx` owns the current tab and renders one active feature. Quiz stays mounted but hidden on other tabs to preserve answers without serializing state. Its clock is disabled when hidden. The other three feature modules are dynamically imported, and their UI unmounts when exited. The AI hint status lives in App so a revealed hint survives tab changes. An in-progress hint timeout is cancelled on exit and restarted on return.
 
 ## Responsibility map
 

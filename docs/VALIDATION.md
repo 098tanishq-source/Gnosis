@@ -12,7 +12,7 @@ Measured by Vite on this build (decimal KB, rounded):
 
 | Asset | Uncompressed | Gzip |
 | --- | ---: | ---: |
-| Initial JavaScript including React and mock test | 240.17 KB | 76.12 KB |
+| Initial JavaScript including React and quiz | 240.17 KB | 76.12 KB |
 | Shared CSS | 19.93 KB | 5.39 KB |
 | AI JS | 2.46 KB | 1.16 KB |
 | Chapter JS | 3.10 KB | 1.42 KB |
@@ -31,7 +31,7 @@ Browser automation could not run in this environment: the available headless Chr
 
 - Test at 320, 360, 768 and 1366px viewport widths; ensure no horizontal overflow or bottom-nav overlap.
 - Answer question 1, switch to question 2, then return; both the selected answer and accumulated time must persist.
-- Leave Mock Test or hide the browser tab; elapsed active time should pause.
+- Leave Quiz or hide the browser tab; elapsed active time should pause.
 - Spend over 30 seconds on one question; submit and confirm exactly that question is tagged.
 - Submit all answers correct for 12 points; all wrong for −3; skip all for 0.
 - Retry clears answers, submitted state and all times.
